@@ -1,0 +1,555 @@
+[
+  {
+    "note": "anonymized: UPI debit to VPA",
+    "sender": "VD-FEDBNK",
+    "text": "Rs 10.00 debited via UPI on 15-12-2026 10:30:00 to VPA test.user@ybl.Ref No 600000000001.Small txns?Use UPI Lite!-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-debit-vpa",
+      "amount": 10,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-15",
+      "refNo": "600000000001",
+      "counterparty": "test.user@ybl"
+    }
+  },
+  {
+    "note": "anonymized: UPI debit to VPA, older wording",
+    "sender": "JM-FEDBNK",
+    "text": "Rs 1000.00 debited from your A/c using UPI on 16-12-2026 10:30:00 to VPA test.shop@okaxis - (UPI Ref No 600000000002)-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-debit-vpa",
+      "amount": 1000,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-16",
+      "refNo": "600000000002",
+      "counterparty": "test.shop@okaxis"
+    }
+  },
+  {
+    "note": "anonymized: UPI debit to VPA, 'from your A/c via'",
+    "sender": "VM-FEDBNK",
+    "text": "Rs 10000.00 debited from your A/c via UPI on 17-12-2026 10:30:00 to VPA test-1 shop.Ref No 600000000003.Small txns?Use UPI Lite!-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-debit-vpa",
+      "amount": 10000,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-17",
+      "refNo": "600000000003",
+      "counterparty": "test-1 shop"
+    }
+  },
+  {
+    "note": "anonymized: UPI sent",
+    "sender": "VM-FEDBNK-S",
+    "text": "Rs 100.00 sent via UPI on 15-12-2026 at 10:30:00 to RAVI KUMAR.Ref:600000000004.Not you? Call 18004251199/SMS BLOCKUPI to 12345 12345 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-sent",
+      "amount": 100,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-15",
+      "refNo": "600000000004",
+      "counterparty": "RAVI KUMAR"
+    }
+  },
+  {
+    "note": "anonymized: UPI sent, name ending with a space",
+    "sender": "JM-FEDBNK-S",
+    "text": "Rs 50.00 sent via UPI on 18-12-2026 at 10:30:00 to TEST SHOP A .Ref:600000000005.Not you? Call 18004251199/SMS BLOCKUPI to 12345 12345 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-sent",
+      "amount": 50,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-18",
+      "refNo": "600000000005",
+      "counterparty": "TEST SHOP A"
+    }
+  },
+  {
+    "note": "anonymized: UPI debit with balance",
+    "sender": "AD-FEDBNK-S",
+    "text": "Debited Rs 100.00 from a/c X1234 on 15Dec26 10:30 via UPI to Test Cafe. Ref 600000000006.Bal Rs 1000.00. Not you?Call 18004251199 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-debit",
+      "amount": 100,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000006",
+      "counterparty": "Test Cafe",
+      "balance": 1000
+    }
+  },
+  {
+    "note": "anonymized: UPI debit with balance, second sample",
+    "sender": "AD-FEDBNK-S",
+    "text": "Debited Rs 25.50 from a/c X5678 on 03Jan27 18:05 via UPI to TEST  N. Ref 600000000007.Bal Rs 12. Not you?Call 18004251199 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-debit",
+      "amount": 25.5,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "5678",
+      "date": "2027-01-03",
+      "refNo": "600000000007",
+      "counterparty": "TEST N",
+      "balance": 12
+    }
+  },
+  {
+    "note": "anonymized: credit card spend",
+    "sender": "VD-FEDBNK-S",
+    "text": "INR 10,000.00 spent on your credit card ending with 1234 at Test Online Store on 15-12-2026. Available limit Rs.1,000.00. Not you, call 18004201199 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-debit",
+      "amount": 10000,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "Test Online Store"
+    }
+  },
+  {
+    "note": "anonymized: credit card spend, merchant with ID prefix",
+    "sender": "VM-FEDBNK-S",
+    "text": "INR 100.00 spent on your credit card ending with 5678 at 600000000008    testshop on 16-12-2026. Available limit Rs.1,000.00. Not you, call 18004201199 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-debit",
+      "amount": 100,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "counterparty": "600000000008 testshop"
+    }
+  },
+  {
+    "note": "anonymized: debit card spend",
+    "sender": "JM-FEDBNK",
+    "text": "Rs.123 debited by ECOM Txn using your card XX1234 at TEST STORE on 15DEC2026 10:30:00.BAL-Rs.1234.Call 6000000001,if not done by you-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/debit-card",
+      "amount": 123,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "TEST STORE",
+      "balance": 1234
+    }
+  },
+  {
+    "note": "anonymized: debit card spend, second sample",
+    "sender": "VM-FEDBNK",
+    "text": "Rs.1 debited by ECOM Txn using your card XX5678 at 60000001 on 16DEC2026 10:30:00.BAL-Rs.10.Call 6000000001,if not done by you-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/debit-card",
+      "amount": 1,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "counterparty": "60000001",
+      "balance": 10
+    }
+  },
+  {
+    "note": "anonymized: ATM withdrawal",
+    "sender": "JM-FEDBNK",
+    "text": "Rs 2000 withdrawn@ TEST TOWN on 15DEC26 10:30 Bal Rs 1000.00 Ref 600000000009. Not you? Call 18004251199/ SMS NO 1234 to 6000000001 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/atm-withdrawal",
+      "amount": 2000,
+      "type": "debit",
+      "channel": "atm",
+      "date": "2026-12-15",
+      "refNo": "600000000009",
+      "balance": 1000
+    }
+  },
+  {
+    "note": "anonymized: ATM withdrawal, compact wording",
+    "sender": "BP-FEDBNK",
+    "text": "Rs500 withdrawn@TEST TOWN on 16DEC26 10:30.BAL:Rs1000.00.Dispute/Not you?Click https://example.com/x / call 18004251199/SMS NO 1234 to 6000000001-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/atm-withdrawal",
+      "amount": 500,
+      "type": "debit",
+      "channel": "atm",
+      "date": "2026-12-16",
+      "balance": 1000
+    }
+  },
+  {
+    "note": "anonymized: IMPS credit",
+    "sender": "VD-FEDBNK",
+    "text": "Rs 1 credited to your A/c XX1234 via IMPS on 15DEC2026 10:30:00 IMPS Ref no 600000000010 Bal:Rs 10.00 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/imps-credit",
+      "amount": 1,
+      "type": "credit",
+      "channel": "imps",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000010",
+      "balance": 10
+    }
+  },
+  {
+    "note": "anonymized: IMPS credit, second sample",
+    "sender": "VD-FEDBNK",
+    "text": "Rs 2500.00 credited to your A/c XX5678 via IMPS on 16DEC2026 10:30:00 IMPS Ref no 600000000011 Bal:Rs 3000.00 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/imps-credit",
+      "amount": 2500,
+      "type": "credit",
+      "channel": "imps",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "refNo": "600000000011",
+      "balance": 3000
+    }
+  },
+  {
+    "note": "anonymized: cash deposit machine",
+    "sender": "BP-FEDBNK",
+    "text": "Hi,Rs.12000credited in your A/c XX1234 on 15DEC2026 10:30:00 using cash deposit machine at TEST-TOWN. Current Bal: Rs.15000.00 - Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/cash-deposit",
+      "amount": 12000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "balance": 15000
+    }
+  },
+  {
+    "note": "anonymized: cash deposit machine, second sample",
+    "sender": "BP-FEDBNK",
+    "text": "Hi,Rs.500credited in your A/c XX5678 on 17DEC2026 10:30:00 using cash deposit machine at TEST-CITY. Current Bal: Rs.900.00 - Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/cash-deposit",
+      "amount": 500,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-17",
+      "balance": 900
+    }
+  },
+  {
+    "note": "anonymized: account credit",
+    "sender": "AX-FEDSMS",
+    "text": "Dear Customer, Rs.123 credited to your A/c XX1234 on 15DEC2026 10:30:00. BAL-Rs.456-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/account-credit",
+      "amount": 123,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "balance": 456
+    }
+  },
+  {
+    "note": "anonymized: account credit, second sample",
+    "sender": "AX-FEDSMS",
+    "text": "Dear Customer, Rs.5000 credited to your A/c XX5678 on 18DEC2026 10:30:00. BAL-Rs.6000-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/account-credit",
+      "amount": 5000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-18",
+      "balance": 6000
+    }
+  },
+  {
+    "note": "anonymized: deposit",
+    "sender": "VM-FEDBNK-S",
+    "text": "Deposited Rs. 10000 in a/c XX1234 on 15DEC26 10:30 - View Passbook: https://example.com/x -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/deposit",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "note": "anonymized: deposit, second sample",
+    "sender": "VM-FEDBNK-S",
+    "text": "Deposited Rs. 750 in a/c XX5678 on 19DEC26 10:30 - View Passbook: https://example.com/x -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/deposit",
+      "amount": 750,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-19"
+    }
+  },
+  {
+    "note": "anonymized: debit card reversal",
+    "sender": "CP-FEDBNK",
+    "text": "Hi, Rs.123 is reversed to your A/c XX1234 on 15DEC2026 10:30:00 for transaction using your Debit card at . Avl Bal:Rs.1000.00 - Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-reversal",
+      "amount": 123,
+      "type": "credit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "balance": 1000
+    }
+  },
+  {
+    "note": "anonymized: debit card reversal, second sample",
+    "sender": "CP-FEDBNK",
+    "text": "Hi, Rs.999 is reversed to your A/c XX5678 on 16DEC2026 10:30:00 for transaction using your Debit card at TEST STORE. Avl Bal:Rs.2000.00 - Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-reversal",
+      "amount": 999,
+      "type": "credit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "counterparty": "TEST STORE",
+      "balance": 2000
+    }
+  },
+  {
+    "note": "anonymized: UPI reversal",
+    "sender": "AD-FEDBNK",
+    "text": "Rs 1000.00 reversed to your XXXX1234 on 15-12-2026 for UPI Txn to test.user@ybl. UPI Ref No 600000000012 - Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-reversal",
+      "amount": 1000,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000012",
+      "counterparty": "test.user@ybl"
+    }
+  },
+  {
+    "note": "anonymized: UPI reversal, second sample",
+    "sender": "AD-FEDBNK",
+    "text": "Rs 40.00 reversed to your XXXX5678 on 17-12-2026 for UPI Txn to test.shop@okaxis. UPI Ref No 600000000013 - Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/upi-reversal",
+      "amount": 40,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "5678",
+      "date": "2026-12-17",
+      "refNo": "600000000013",
+      "counterparty": "test.shop@okaxis"
+    }
+  },
+  {
+    "note": "anonymized: debit card spend, compact wording",
+    "sender": "BP-FEDBNK",
+    "text": "Rs500 spent@TEST STORE on 15DEC26 10:30.BAL:Rs1000.00.Dispute/Not you?Click https://example.com/x / call 18004251199/SMS NO 1234 to 6000000001-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/debit-card-spent",
+      "amount": 500,
+      "type": "debit",
+      "channel": "card",
+      "date": "2026-12-15",
+      "counterparty": "TEST STORE",
+      "balance": 1000
+    }
+  },
+  {
+    "note": "anonymized: debit card spend, compact wording, second sample",
+    "sender": "BP-FEDBNK",
+    "text": "Rs1250 spent@TESTMART on 19DEC26 18:05.BAL:Rs300.00.Dispute/Not you?Click https://example.com/x /call 18004251199/SMS NO 1234 to 6000000001-Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/debit-card-spent",
+      "amount": 1250,
+      "type": "debit",
+      "channel": "card",
+      "date": "2026-12-19",
+      "counterparty": "TESTMART",
+      "balance": 300
+    }
+  },
+  {
+    "note": "anonymized: UPI mandate executed",
+    "sender": "CP-FEDBNK",
+    "text": "Dear Customer, Your mandate with ref no- test.user@ybl registered against Test Music for Rs 1.00 successfully executed on 15-12-2026 10:30:00. TXN Ref No -600000000014- Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/mandate-executed",
+      "amount": 1,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-15",
+      "refNo": "600000000014",
+      "counterparty": "Test Music"
+    }
+  },
+  {
+    "note": "anonymized: UPI mandate executed, second sample",
+    "sender": "CP-FEDBNK-S",
+    "text": "Dear Customer, Your mandate with ref no- 1test123a12ref1 registered against TESTFLIX for Rs 199.00 successfully executed on 20-12-2026 10:30:00. TXN Ref No -600000000015- Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/mandate-executed",
+      "amount": 199,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-20",
+      "refNo": "600000000015",
+      "counterparty": "TESTFLIX"
+    }
+  },
+  {
+    "note": "must NOT parse: mandate created, no money moved",
+    "sender": "CP-FEDBNK",
+    "text": "Dear Customer, Your mandate with ref no- test.user@ybl registered against Test Music for Rs 1.00 successfully created on 15-12-2026 10:30:00. TXN Ref No -600000000016- Federal Bank",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: declined credit card",
+    "sender": "AD-FEDBNK-S",
+    "text": "Hi, Txn of INR 1,000.00 at TEST* STORE on 15-12-2026 has been declined on your Credit Card ending 1234 as Ecom txn is not enabled on your card. -Federal Bank.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: declined debit card",
+    "sender": "AD-FEDBNK",
+    "text": "Hi, Transaction of Rs. 1 is  declined as online txns is  disabled in card XX1234. To enable use FedMobile/FedNet or dial 60000000001 -Federal Bank",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: failed autopay",
+    "sender": "JK-FEDBNK-S",
+    "text": "Dear Customer, Your UPI AutoPay mandate execution has failed towards Test App due to error - Federal Bank",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: upcoming direct debit",
+    "sender": "AX-FEDBNK-S",
+    "text": "Rs 12345 due on your Credit Card XX1234 will be debited from your account XX1234 on 15-12-2026. Please maintain sufficient balance in your account. -Federal Bank",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment",
+    "sender": "JK-FEDBNK-S",
+    "text": "Payment of Rs 10,000.00 is received towards your credit card number ending with 1234 on 15/12/2026 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-bill-payment",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment, second sample",
+    "sender": "AX-FEDSMS-S",
+    "text": "Payment of Rs 250.00 is received towards your credit card number ending with 5678 on 16/12/2026 -Federal Bank",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-bill-payment",
+      "amount": 250,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-16"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment, dashed date",
+    "sender": "AX-FEDSMS-S",
+    "text": "Payment of Rs 100.00 is received towards your credit card number ending with 1234 on 17-12-2026 -Federal Bank.",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-bill-payment-dashed",
+      "amount": 100,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-17"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment, dashed date, second sample",
+    "sender": "AX-FEDSMS-S",
+    "text": "Payment of Rs 4,000.00 is received towards your credit card number ending with 5678 on 18-12-2026 -Federal Bank.",
+    "expected": {
+      "ok": true,
+      "source": "federal/card-bill-payment-dashed",
+      "amount": 4000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-18"
+    }
+  },
+  {
+    "note": "must NOT parse: OTP",
+    "sender": "AX-FEDBNK-S",
+    "text": "123456 is the OTP for txn of INR 500.00 at TEST STORE on your Federal Bank card ending 1234. Do not share it with anyone.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  }
+]

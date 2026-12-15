@@ -1,0 +1,103 @@
+# Federal Bank accounts, debit cards and credit cards.
+# Wording taken from real messages with all personal data replaced.
+id: federal
+bank: Federal Bank
+senders:
+  - 'FEDBNK'
+  - 'FEDSMS'
+patterns:
+  - id: upi-debit-vpa
+    type: debit
+    channel: upi
+    date_format: 'dd-MM-yyyy'
+    regex: '(?=.*Federal Bank)Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) debited (?:from your A/c )?(?:via|using) UPI on (?<date>\d{2}-\d{2}-\d{4}) \d{2}:\d{2}(?::\d{2})? to VPA (?<counterparty>.+?)(?:\.| - \(UPI )Ref No (?<ref>\d+)(?!.*Ref No \d)'
+
+  - id: upi-sent
+    type: debit
+    channel: upi
+    date_format: 'dd-MM-yyyy'
+    regex: '(?=.*Federal Bank)Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) sent via UPI on (?<date>\d{2}-\d{2}-\d{4}) at \d{2}:\d{2}(?::\d{2})? to (?<counterparty>.+?)\.Ref:(?<ref>\d+)(?!.*\.Ref:\d)'
+
+  - id: upi-debit
+    type: debit
+    channel: upi
+    date_format: 'ddMMMyy'
+    regex: '(?=.*Federal Bank)Debited Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) from a/c X+(?<account>\d{3,}) on (?<date>\d{2}[A-Za-z]{3}\d{2}) \d{2}:\d{2}(?::\d{2})? via UPI to (?<counterparty>.+?)\. Ref (?<ref>\d+)\.Bal Rs (?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})(?!.*\. Ref \d+\.Bal)'
+
+  - id: card-debit
+    type: debit
+    channel: card
+    date_format: 'dd-MM-yyyy'
+    regex: '(?=.*Federal Bank)INR (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) spent on your credit card ending with (?<account>\d{4}) at (?<counterparty>.+?) on (?<date>\d{2}-\d{2}-\d{4})\. Available limit(?!.*\. Available limit)'
+
+  - id: debit-card
+    type: debit
+    channel: card
+    date_format: 'ddMMMyyyy'
+    regex: '(?=.*Federal Bank)Rs\.(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) debited by \w+ Txn using your card X+(?<account>\d{3,}) at (?<counterparty>.+?) on (?<date>\d{2}[A-Za-z]{3}\d{4}) \d{2}:\d{2}(?::\d{2})?\.BAL-Rs\.(?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: atm-withdrawal
+    type: debit
+    channel: atm
+    date_format: 'ddMMMyy'
+    regex: '(?=.*Federal Bank)Rs ?(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) withdrawn@ ?.+? on (?<date>\d{2}[A-Za-z]{3}\d{2}) \d{2}:\d{2}(?::\d{2})?(?: |\.)Bal:? ?Rs ?(?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})(?: Ref (?<ref>\d+))?'
+
+  - id: imps-credit
+    type: credit
+    channel: imps
+    date_format: 'ddMMMyyyy'
+    regex: '(?=.*Federal Bank)Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) credited to your A/c X+(?<account>\d{3,}) via IMPS on (?<date>\d{2}[A-Za-z]{3}\d{4}) \d{2}:\d{2}(?::\d{2})? IMPS Ref no (?<ref>\d+) Bal:Rs (?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: cash-deposit
+    type: credit
+    channel: other
+    date_format: 'ddMMMyyyy'
+    regex: '(?=.*Federal Bank)Hi,Rs\.(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) ?credited in your A/c X+(?<account>\d{3,}) on (?<date>\d{2}[A-Za-z]{3}\d{4}) \d{2}:\d{2}(?::\d{2})? using cash deposit .+?\. Current Bal: Rs\.(?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: account-credit
+    type: credit
+    channel: other
+    date_format: 'ddMMMyyyy'
+    regex: '(?=.*Federal Bank)Dear Customer, Rs\.(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) credited to your A/c X+(?<account>\d{3,}) on (?<date>\d{2}[A-Za-z]{3}\d{4}) \d{2}:\d{2}(?::\d{2})?\. BAL-Rs\.(?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: deposit
+    type: credit
+    channel: other
+    date_format: 'ddMMMyy'
+    regex: '(?=.*Federal Bank)Deposited Rs\. (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) in a/c X+(?<account>\d{3,}) on (?<date>\d{2}[A-Za-z]{3}\d{2}) \d{2}:\d{2}(?::\d{2})?'
+
+  - id: card-reversal
+    type: credit
+    channel: card
+    date_format: 'ddMMMyyyy'
+    regex: '(?=.*Federal Bank)Hi, Rs\.(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) is reversed to your A/c X+(?<account>\d{3,}) on (?<date>\d{2}[A-Za-z]{3}\d{4}) \d{2}:\d{2}(?::\d{2})? for transaction using your Debit card at (?:(?<counterparty>.+?))?\. Avl Bal:Rs\.(?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: upi-reversal
+    type: credit
+    channel: upi
+    date_format: 'dd-MM-yyyy'
+    regex: '(?=.*Federal Bank)Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) reversed to your X+(?<account>\d{3,}) on (?<date>\d{2}-\d{2}-\d{4}) for UPI Txn to (?<counterparty>.+?)\. UPI Ref No (?<ref>\d+)(?!.*UPI Ref No \d)'
+
+  - id: card-bill-payment
+    type: credit
+    channel: other
+    date_format: 'dd/MM/yyyy'
+    regex: '(?=.*Federal Bank)Payment of Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) is received towards your credit card number ending with (?<account>\d{4}) on (?<date>\d{2}/\d{2}/\d{4})'
+
+  - id: card-bill-payment-dashed
+    type: credit
+    channel: other
+    date_format: 'dd-MM-yyyy'
+    regex: '(?=.*Federal Bank)Payment of Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) is received towards your credit card number ending with (?<account>\d{4}) on (?<date>\d{2}-\d{2}-\d{4})'
+
+  - id: debit-card-spent
+    type: debit
+    channel: card
+    date_format: 'ddMMMyy'
+    regex: '(?=.*Federal Bank)Rs ?(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) spent@ ?(?<counterparty>.+?) on (?<date>\d{2}[A-Za-z]{3}\d{2}) \d{2}:\d{2}(?::\d{2})?\.BAL:Rs(?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: mandate-executed
+    type: debit
+    channel: upi
+    date_format: 'dd-MM-yyyy'
+    regex: '(?=.*Federal Bank)Dear Customer, Your mandate with ref no- \S+ registered \w+ (?<counterparty>.+?) for Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) successfully executed on (?<date>\d{2}-\d{2}-\d{4}) \d{2}:\d{2}(?::\d{2})?\. TXN Ref No -(?<ref>\d+)'
