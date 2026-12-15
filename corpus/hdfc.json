@@ -165,5 +165,29 @@
     "sender": "AX-HDFCBK",
     "text": "Credit Alert! Rs.500.00 credited to HDFC Bank A/C XX1234 on 15-12-26 from VPA failed@ybl (UPI 600000000006)",
     "expected": { "ok": true, "amount": 500, "counterparty": "failed@ybl", "source": "hdfc/upi-credit" }
+  },
+  {
+    "note": "must NOT parse: declined, status before the date",
+    "sender": "AX-HDFCBK",
+    "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO declined on 11-12-2026",
+    "expected": { "ok": false, "reason": "no_pattern_match" }
+  },
+  {
+    "note": "must NOT parse: declined, status between two dates",
+    "sender": "AX-HDFCBK",
+    "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO on 11-12-2026 was declined on 11-12-2026",
+    "expected": { "ok": false, "reason": "no_pattern_match" }
+  },
+  {
+    "note": "must NOT parse: declined with a reason before the date",
+    "sender": "AX-HDFCBK",
+    "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO was declined due to low balance on 11-12-2026",
+    "expected": { "ok": false, "reason": "no_pattern_match" }
+  },
+  {
+    "note": "must NOT parse: declined with a reason between two dates",
+    "sender": "AX-HDFCBK",
+    "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO on 11-12-2026 declined due to low balance on 11-12-2026",
+    "expected": { "ok": false, "reason": "no_pattern_match" }
   }
 ]

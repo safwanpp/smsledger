@@ -21,7 +21,7 @@ patterns:
 - Matching is case-insensitive.
 - Patterns are anchored to the **start** of the message, so include any opening words ("Dear Customer, ...").
 - Senders must match the whole ID. The engine allows the operator prefix (`AX-`) and category suffix (`-S`) for you.
-- If "declined", "failed" or "unsuccessful" appears **after** the text your pattern matched, the message does not parse. Those words inside a payee name are fine.
+- If "declined", "failed" or "unsuccessful" appears **after** the text your pattern matched, the message does not parse. A payee name may contain those words (`FAILED STORES`), but not end with one or read like a status (`ZOMATO was declined`); those fail to parse.
 - If `date` or `ref` comes after `counterparty`, end the pattern with a `(?!...)` that forbids a later repeat of those fields. The last occurrence then wins, so a payee name cannot fake them. See `templates/hdfc.yaml`.
 - Use **named groups**. Recognized names:
 
