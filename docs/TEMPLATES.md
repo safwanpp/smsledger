@@ -38,6 +38,14 @@ patterns:
 - Prefer several narrow patterns over one clever one.
 - Order matters: the first matching pattern wins.
 
+## When a pattern does not match
+
+Run the message with `--debug`. It shows the closest patterns, the text they matched, and the part of the regex where matching stopped:
+
+```
+npm run --silent cli -- parse "<sms text>" --sender AX-HDFCBK --debug
+```
+
 ## Date tokens
 
 `dd`, `MM`, `MMM` (Jan, Feb...), `yy` (20xx), `yyyy`, plus any separators. Examples: `dd/MM/yy`, `dd-MM-yyyy`, `dd-MMM-yy`.

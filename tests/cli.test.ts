@@ -70,12 +70,43 @@ describe('cli parse-file', () => {
     const r = cli('parse-file', write('empty.txt', '\n\n'));
     expect(JSON.parse(r.stdout)).toEqual([]);
   });
+  it('with --unparsed prints only the messages that did not parse, with their text', () => {
+    const r = cli('parse-file', write('mixed.txt', `${UPI}\n\n${OTP}\n\n${CARD}\n`), '--unparsed');
+    expect(r.status).toBe(0);
+    expect(JSON.parse(r.stdout)).toEqual([{ text: OTP, reason: 'no_pattern_match' }]);
+  });
   it('reports an unreadable file on stderr and exits 2', () => {
     const r = cli('parse-file', join(dir, 'missing.txt'));
     expect(r.status).toBe(2);
     expect(r.stdout).toBe('');
     expect(r.stderr).toContain('missing.txt');
     expect(r.stderr).not.toContain('    at ');
+  });
+});
+
+describe('cli --debug', () => {
+  it('explains a failed parse on stderr and keeps stdout as JSON', () => {
+    const r = cli('parse', CARD.replace(' at ', ' near '), '--sender', 'AX-HDFCBK', '--debug');
+    expect(r.status).toBe(1);
+    expect(JSON.parse(r.stdout)).toEqual({ ok: false, reason: 'no_pattern_match' });
+    expect(r.stderr).toContain('hdfc/card-debit');
+    expect(r.stderr).toContain('Rs.320.00 spent on HDFC Bank Card XX4321');
+    expect(r.stderr).toContain('hdfc/upi-debit');
+    expect(r.stderr).not.toContain('icici/');
+  });
+  it('says which pattern matched', () => {
+    const r = cli('parse', CARD, '--debug');
+    expect(r.status).toBe(0);
+    expect(r.stderr).toMatch(/matched:? hdfc\/card-debit/i);
+  });
+  it('explains every message in a file', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'smsledger-'));
+    const path = join(dir, 'two.txt');
+    writeFileSync(path, `${CARD}\n\n${OTP}\n`);
+    const r = cli('parse-file', path, '--debug');
+    rmSync(dir, { recursive: true, force: true });
+    expect(r.stderr).toContain('Message 1');
+    expect(r.stderr).toContain('Message 2');
   });
 });
 
@@ -86,6 +117,7 @@ describe('cli usage', () => {
     ['missing text', ['parse']],
     ['unquoted text', ['parse', 'Sent', 'Rs.250.00']],
     ['an unknown flag', ['parse', UPI, '--bogus']],
+    ['--unparsed without parse-file', ['parse', UPI, '--unparsed']],
   ])('prints usage on stderr and exits 2 for %s', (_name, args) => {
     const r = cli(...args);
     expect(r.status).toBe(2);

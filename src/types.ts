@@ -40,6 +40,24 @@ export type ParseResult =
   | { ok: true; transaction: ParsedTransaction }
   | { ok: false; reason: ParseFailureReason };
 
+export interface PatternAttempt {
+  /** "<template-id>/<pattern-id>" */
+  source: string;
+  /** not_completed: the pattern matched, but the message says the payment was declined or failed */
+  outcome: 'matched' | 'no_match' | 'not_completed';
+  /** The part of the message the pattern matched, from the start */
+  matchedText: string;
+  /** For no_match: the rest of the regex, starting where matching stopped */
+  expectedNext: string;
+}
+
+export interface Explanation {
+  /** The message after whitespace is collapsed, as the patterns see it */
+  text: string;
+  result: ParseResult;
+  attempts: PatternAttempt[];
+}
+
 export interface ParseOptions {
   /** SMS sender ID, e.g. "AX-HDFCBK". If omitted, all templates are tried. */
   sender?: string;

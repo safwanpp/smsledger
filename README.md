@@ -33,6 +33,13 @@ npm run --silent cli -- parse-file messages.txt
 
 `parse` prints one JSON result. `parse-file` expects messages separated by blank lines and prints a JSON array, one result per message, in order. `--sender` is optional and, for `parse-file`, applies to every message.
 
+When something does not parse:
+
+- `parse-file messages.txt --unparsed` prints only the messages that did not parse, with their text and reason.
+- `--debug` shows on stderr which patterns were tried, how far the closest ones got, and what they expected next.
+
+Both print message text. Remove personal data before pasting that output into an issue.
+
 Exit codes: `0` success, `1` `parse` found no transaction, `2` usage or file error. `parse-file` exits `0` even if some messages did not parse; check each result's `ok`.
 
 ## Why

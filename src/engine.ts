@@ -4,8 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { compileMerchants, resolveMerchant, type CompiledMerchants } from './merchant.js';
 import type {
+  Explanation,
   MerchantsDef,
   ParseOptions,
+  PatternAttempt,
   ParseResult,
   PatternDef,
   TemplateDef,
@@ -104,6 +106,20 @@ export function parseDate(value: string, format = 'dd/MM/yy'): string | undefine
   return isCalendarDate(iso) ? iso : undefined;
 }
 
+/** Finds the longest leading part of a regex that still matches. Slow; only used by explain(). */
+function furthestMatch(source: string, sms: string): { matchedText: string; expectedNext: string } {
+  for (let end = source.length - 1; end > 0; end--) {
+    let m: RegExpMatchArray | null;
+    try {
+      m = sms.match(new RegExp(`^(?:${source.slice(0, end)})`, 'i'));
+    } catch {
+      continue; // cut in the middle of a group or escape
+    }
+    if (m?.[0]) return { matchedText: m[0], expectedNext: source.slice(end) };
+  }
+  return { matchedText: '', expectedNext: source };
+}
+
 export class Parser {
   private templates: CompiledTemplate[];
   private merchants: CompiledMerchants;
@@ -117,6 +133,21 @@ export class Parser {
   }
 
   parse(text: string, opts: ParseOptions = {}): ParseResult {
+    return this.run(text, opts);
+  }
+
+  /** Like parse, but also reports every pattern tried and how far each one matched. */
+  explain(text: string, opts: ParseOptions = {}): Explanation {
+    const attempts: PatternAttempt[] = [];
+    const result = this.run(text, opts, (attempt) => attempts.push(attempt));
+    return { text: normalize(text), result, attempts };
+  }
+
+  private run(
+    text: string,
+    opts: ParseOptions,
+    report?: (attempt: PatternAttempt) => void,
+  ): ParseResult {
     const sms = normalize(text);
 
     let candidates = this.templates;
@@ -127,15 +158,21 @@ export class Parser {
 
     for (const t of candidates) {
       for (const p of t.patterns) {
+        const source = `${t.def.id}/${p.def.id}`;
         const m = sms.match(p.re);
-        if (!m || !m.groups?.amount) continue;
+        if (!m || !m.groups?.amount) {
+          report?.({ source, outcome: 'no_match', ...furthestMatch(p.def.regex, sms) });
+          continue;
+        }
         // A payee name may legitimately contain these words, so check it more narrowly.
         if (
           NOT_COMPLETED.test(sms.slice(m[0].length)) ||
           STATUS_IN_COUNTERPARTY.test(m.groups.counterparty ?? '')
         ) {
+          report?.({ source, outcome: 'not_completed', matchedText: m[0], expectedNext: '' });
           return { ok: false, reason: 'no_pattern_match' };
         }
+        report?.({ source, outcome: 'matched', matchedText: m[0], expectedNext: '' });
         return { ok: true, transaction: this.build(t.def, p.def, m.groups) };
       }
     }
