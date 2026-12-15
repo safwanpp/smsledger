@@ -109,12 +109,14 @@ export class Parser {
       if (candidates.length === 0) return { ok: false, reason: 'no_sender_match' };
     }
 
-    if (NOT_COMPLETED.test(sms)) return { ok: false, reason: 'no_pattern_match' };
-
     for (const t of candidates) {
       for (const p of t.patterns) {
         const m = sms.match(p.re);
         if (!m || !m.groups?.amount) continue;
+        // Only check text after the match: a payee name inside it may contain these words.
+        if (NOT_COMPLETED.test(sms.slice(m[0].length))) {
+          return { ok: false, reason: 'no_pattern_match' };
+        }
         return { ok: true, transaction: this.build(t.def, p.def, m.groups) };
       }
     }

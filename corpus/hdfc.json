@@ -153,5 +153,17 @@
     "sender": "AX-HDFCBK-S",
     "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO on 11-12-2026",
     "expected": { "ok": true, "amount": 320, "source": "hdfc/card-debit" }
+  },
+  {
+    "note": "synthetic: completed debit to payee with a status word in its name",
+    "sender": "AX-HDFCBK",
+    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo FAILED STORES\nOn 15/12/26\nRef 600000000005",
+    "expected": { "ok": true, "amount": 250, "counterparty": "FAILED STORES", "source": "hdfc/upi-debit" }
+  },
+  {
+    "note": "synthetic: completed credit from VPA with a status word",
+    "sender": "AX-HDFCBK",
+    "text": "Credit Alert! Rs.500.00 credited to HDFC Bank A/C XX1234 on 15-12-26 from VPA failed@ybl (UPI 600000000006)",
+    "expected": { "ok": true, "amount": 500, "counterparty": "failed@ybl", "source": "hdfc/upi-credit" }
   }
 ]
