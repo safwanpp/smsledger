@@ -1,0 +1,109 @@
+# ICICI Bank accounts and credit cards. Accounts are shown with only 3 digits.
+# Wording taken from real messages with all personal data replaced.
+id: icici
+bank: ICICI Bank
+senders:
+  - 'ICICIT'
+  - 'ICICIB'
+patterns:
+  - id: upi-debit
+    type: debit
+    channel: upi
+    date_format: 'dd-MMM-yy'
+    regex: 'ICICI Bank Acct X+(?<account>\d{3,}) debited for Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}); (?<counterparty>.+?) credited\. UPI:(?<ref>\d+)(?!.* credited\. UPI:\d)'
+
+  - id: upi-credit
+    type: credit
+    channel: upi
+    date_format: 'dd-MMM-yy'
+    regex: '(?=.*ICICI Bank)Dear Customer, Acct X+(?<account>\d{3,}) is credited with Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) from (?<counterparty>.+?)\. UPI:(?<ref>\d+)(?!.*\. UPI:\d)'
+
+  - id: card-upi-debit
+    type: debit
+    channel: upi
+    date_format: 'dd-MMM-yy'
+    regex: 'ICICI Bank Credit Card X+(?<account>\d{3,}) debited for INR (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) for UPI-(?<ref>\d+)-(?<counterparty>.+?)\. To dispute'
+
+  - id: card-debit
+    type: debit
+    channel: card
+    date_format: 'dd-MMM-yy'
+    regex: '(?:INR|Rs) (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) spent (?:using|on) ICICI Bank Card X+(?<account>\d{3,}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) (?:on|at) (?<counterparty>.+?)\. Avl (?:Limit|Lmt):'
+
+  - id: atm-withdrawal
+    type: debit
+    channel: atm
+    date_format: 'dd-MMM-yy'
+    regex: 'ICICI Bank Acc X+(?<account>\d{3,}) debited Rs\. (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) \w+\*CASH WDL\*?\.(?: \w+ Bal Rs\. (?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}))?'
+
+  - id: account-debit
+    type: debit
+    channel: other
+    date_format: 'dd-MMM-yy'
+    regex: 'ICICI Bank Acc X+(?<account>\d{3,}) (?:is debited with|debited) Rs\. (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) \w+\*(?<counterparty>.+?)\. ?(?:Avl Bal|Available bal:) Rs\. (?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: account-debit-amount-first
+    type: debit
+    channel: other
+    date_format: 'dd-MMM-yy'
+    regex: 'Rs\. (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) debited from ICICI Bank Acc X+(?<account>\d{3,}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) \w+\*(?<counterparty>.+?)\. Bal Rs\. (?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: autopay-debit
+    type: debit
+    channel: upi
+    date_format: 'dd-MMM-yy'
+    regex: '(?=.*ICICI Bank)Your account has been successfully debited with Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) towards (?<counterparty>.+?) for (?:Upi Mandate|\w+) AutoPay, RRN (?<ref>\d+)'
+
+  - id: neft-credit
+    type: credit
+    channel: neft
+    date_format: 'dd-MMM-yy'
+    regex: 'ICICI Bank Account X+(?<account>\d{3,}) credited:Rs\. (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2})\. Info NEFT-(?<ref>\w+)-(?<counterparty>.+?)\. Available Balance is Rs\. (?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: account-credit
+    type: credit
+    channel: other
+    date_format: 'dd-MMM-yy'
+    regex: '(?:Your )?ICICI Bank Account X+(?<account>\d{3,}) credited:Rs\. (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2})\. Info .+?\. Available Balance is Rs\. (?<balance>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2})'
+
+  - id: imps-credit
+    type: credit
+    channel: imps
+    date_format: 'dd-MMM-yy'
+    regex: 'ICICI Bank Account X+(?<account>\d{3,}) is credited with Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) by Account linked to mobile number [\dX]+\. IMPS Ref\. no\. (?<ref>\d+)'
+
+  - id: upi-reversal
+    type: credit
+    channel: upi
+    date_format: 'dd-MMM-yy'
+    regex: 'Dear Customer, your ICICI Bank Account X+(?<account>\d{3,}) has been credited with Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2}) as reversal of transaction with UPI: (?<ref>\d+)'
+
+  - id: card-bill-payment
+    type: credit
+    channel: other
+    date_format: 'dd-MMM-yy'
+    regex: '(?:Dear Customer, )?Payment of (?:INR|Rs\.?) ?(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) (?:has been )?received (?:on your|towards your|for) ICICI Bank Credit Card (?:Account |no )?[\dX]*?(?<account>\d{4}) (?:through .+? )?on (?<date>\d{2}-[A-Za-z]{3}-\d{2})'
+
+  - id: debit-card-mandate
+    type: debit
+    channel: card
+    date_format: 'dd/MM/yyyy'
+    regex: 'Dear Customer, \w+ have successfully processed the payment of INR (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) for (?<counterparty>.+?), as per .+?, on (?<date>\d{2}/\d{2}/\d{4}) for your ICICI Bank Debit Card X*(?<account>\d{4})'
+
+  - id: card-refund
+    type: credit
+    channel: card
+    date_format: 'dd-MMM-yy'
+    regex: 'Online Refund For .+? refund of Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) credited to your ICICI Bank Credit Card X+(?<account>\d{3,}) on (?<date>\d{2}-[A-Za-z]{3}-\d{2})'
+
+  - id: card-cashback
+    type: credit
+    channel: card
+    date_format: 'dd-MMM-yy'
+    regex: '\w+! Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) \w+ credited to ICICI Bank Credit Card on (?<date>\d{2}-[A-Za-z]{3}-\d{2})'
+
+  - id: card-dues-debit
+    type: debit
+    channel: other
+    date_format: 'dd-MMM-yy'
+    regex: 'Your \w+ Account X+(?<account>\d{3,}) has been debited with Rs (?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) for outstanding \w+ on ICICI Bank Credit Card'

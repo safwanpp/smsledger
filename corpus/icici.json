@@ -1,0 +1,662 @@
+[
+  {
+    "note": "anonymized: UPI debit",
+    "sender": "JD-ICICIT-S",
+    "text": "ICICI Bank Acct XX123 debited for Rs 1000.00 on 15-Dec-26; TEST SHOP  credited. UPI:600000000001. Call 18001234 for dispute. SMS BLOCK 123 to 6000000001.",
+    "expected": {
+      "ok": true,
+      "source": "icici/upi-debit",
+      "amount": 1000,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "refNo": "600000000001",
+      "counterparty": "TEST SHOP"
+    }
+  },
+  {
+    "note": "anonymized: UPI debit, second sample",
+    "sender": "AX-ICICIB",
+    "text": "ICICI Bank Acct XX456 debited for Rs 2,345.50 on 03-Jan-27; Ravi Kumar credited. UPI:600000000002. Call 18001234 for dispute. SMS BLOCK 123 to 6000000001.",
+    "expected": {
+      "ok": true,
+      "source": "icici/upi-debit",
+      "amount": 2345.5,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "456",
+      "date": "2027-01-03",
+      "refNo": "600000000002",
+      "counterparty": "Ravi Kumar"
+    }
+  },
+  {
+    "note": "anonymized: UPI credit",
+    "sender": "JD-ICICIT",
+    "text": "Dear Customer, Acct XX123 is credited with Rs 1000.00 on 15-Dec-26 from RAVI KUMAR. UPI:600000000003-ICICI Bank.",
+    "expected": {
+      "ok": true,
+      "source": "icici/upi-credit",
+      "amount": 1000,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "refNo": "600000000003",
+      "counterparty": "RAVI KUMAR"
+    }
+  },
+  {
+    "note": "anonymized: UPI credit, second sample",
+    "sender": "JD-ICICIT",
+    "text": "Dear Customer, Acct XX456 is credited with Rs 50.00 on 16-Dec-26 from ASHA RAO. UPI:600000000004-ICICI Bank.",
+    "expected": {
+      "ok": true,
+      "source": "icici/upi-credit",
+      "amount": 50,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "456",
+      "date": "2026-12-16",
+      "refNo": "600000000004",
+      "counterparty": "ASHA RAO"
+    }
+  },
+  {
+    "note": "anonymized: UPI on credit card",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Credit Card XX1234 debited for INR 100.00 on 15-Dec-26 for UPI-600000000005-Test Cafe. To dispute call 18001234/SMS BLOCK 1234 to 6000000001",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-upi-debit",
+      "amount": 100,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000005",
+      "counterparty": "Test Cafe"
+    }
+  },
+  {
+    "note": "anonymized: UPI on credit card, second sample",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Credit Card XX5678 debited for INR 1,250.00 on 18-Dec-26 for UPI-600000000006-TEST MART. To dispute call 18001234/SMS BLOCK 5678 to 6000000001",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-upi-debit",
+      "amount": 1250,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "5678",
+      "date": "2026-12-18",
+      "refNo": "600000000006",
+      "counterparty": "TEST MART"
+    }
+  },
+  {
+    "note": "anonymized: card spend, 'spent using'",
+    "sender": "VM-ICICIT",
+    "text": "INR 1,000.00 spent using ICICI Bank Card XX1234 on 15-Dec-26 on TEST STORE. Avl Limit: INR 10,000.00. If not you, call 1800 1234/SMS BLOCK 1234 to 6000000001.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-debit",
+      "amount": 1000,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "TEST STORE"
+    }
+  },
+  {
+    "note": "anonymized: card spend, 'spent on'",
+    "sender": "VM-ICICIT",
+    "text": "INR 100.00 spent on ICICI Bank Card XX5678 on 16-Dec-26 at TEST STORE. Avl Lmt: INR 10,000.00. To dispute,call 18001234/SMS BLOCK 5678 to 6000000001",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-debit",
+      "amount": 100,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "counterparty": "TEST STORE"
+    }
+  },
+  {
+    "note": "anonymized: card spend, Rs, dotted merchant name",
+    "sender": "VM-ICICIT",
+    "text": "Rs 10,000.00 spent on ICICI Bank Card XX1234 on 17-Dec-26 at TEST.COM LTD. Avl Lmt: Rs 100.00. To dispute, call 18001234/SMS BLOCK 1234 to 6000000001.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-debit",
+      "amount": 10000,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-17",
+      "counterparty": "TEST.COM LTD"
+    }
+  },
+  {
+    "note": "anonymized: card spend below one rupee",
+    "sender": "VM-ICICIT",
+    "text": "INR .50 spent using ICICI Bank Card XX1234 on 15-Dec-26 on TEST STORE. Avl Limit: INR 1,000.00. If not you, call 1800 1234/SMS BLOCK 1234 to 6000000001.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-debit",
+      "amount": 0.5,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "TEST STORE"
+    }
+  },
+  {
+    "note": "anonymized: ATM withdrawal",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Acc XX123 debited Rs. 10,000.00 on 15-DEC-26 NFS*CASH WDL*. Avb Bal Rs. 10,000.00. To dispute Call 18001234 or SMS BLOCK 123 to 6000000001 .",
+    "expected": {
+      "ok": true,
+      "source": "icici/atm-withdrawal",
+      "amount": 10000,
+      "type": "debit",
+      "channel": "atm",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "balance": 10000
+    }
+  },
+  {
+    "note": "anonymized: ATM withdrawal, second sample",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Acc XX456 debited Rs. 500.00 on 18-DEC-26 ATM*CASH WDL*. Avb Bal Rs. 1,500.00. To dispute Call 18001234 or SMS BLOCK 456 to 6000000001 .",
+    "expected": {
+      "ok": true,
+      "source": "icici/atm-withdrawal",
+      "amount": 500,
+      "type": "debit",
+      "channel": "atm",
+      "accountLast4": "456",
+      "date": "2026-12-18",
+      "balance": 1500
+    }
+  },
+  {
+    "note": "anonymized: account debit",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Acc XX123 debited Rs. 1,000.00 on 15-Dec-26 InfoACH*TEST BANK.Avl Bal Rs. 100.00.To dispute call 18001234 or SMS BLOCK 123 to 6000000001",
+    "expected": {
+      "ok": true,
+      "source": "icici/account-debit",
+      "amount": 1000,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "counterparty": "TEST BANK",
+      "balance": 100
+    }
+  },
+  {
+    "note": "anonymized: account debit, 'is debited with'",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Acc XX123 is debited with Rs. 10.00 on 16-Dec-26 VIN*TEST APP. Available bal: Rs. 1,000.00. For dispute call 18001234 or SMS BLOCK 123 to 6000000001",
+    "expected": {
+      "ok": true,
+      "source": "icici/account-debit",
+      "amount": 10,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "123",
+      "date": "2026-12-16",
+      "counterparty": "TEST APP",
+      "balance": 1000
+    }
+  },
+  {
+    "note": "anonymized: account debit, amount first",
+    "sender": "VM-ICICIT",
+    "text": "Rs. 10.00 debited from ICICI Bank Acc XX456 on 17-Dec-26 VIN*TEST APP. Bal Rs. 10.00. If not you call 18001234 or SMS BLOCK 456 to 6000000001",
+    "expected": {
+      "ok": true,
+      "source": "icici/account-debit-amount-first",
+      "amount": 10,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "456",
+      "date": "2026-12-17",
+      "counterparty": "TEST APP",
+      "balance": 10
+    }
+  },
+  {
+    "note": "anonymized: account debit, amount first, second sample",
+    "sender": "VM-ICICIT",
+    "text": "Rs. 1,499.00 debited from ICICI Bank Acc XX123 on 18-Dec-26 VIN*TEST MUSIC. Bal Rs. 2,000.00. If not you call 18001234 or SMS BLOCK 123 to 6000000001",
+    "expected": {
+      "ok": true,
+      "source": "icici/account-debit-amount-first",
+      "amount": 1499,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "123",
+      "date": "2026-12-18",
+      "counterparty": "TEST MUSIC",
+      "balance": 2000
+    }
+  },
+  {
+    "note": "anonymized: UPI autopay debit",
+    "sender": "VM-ICICIT",
+    "text": "Your account has been successfully debited with Rs 100.00 on 15-Dec-26 towards TEST APP for Upi Mandate AutoPay, RRN 600000000007-ICICI Bank.",
+    "expected": {
+      "ok": true,
+      "source": "icici/autopay-debit",
+      "amount": 100,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-15",
+      "refNo": "600000000007",
+      "counterparty": "TEST APP"
+    }
+  },
+  {
+    "note": "anonymized: UPI autopay debit, second sample",
+    "sender": "VM-ICICIT",
+    "text": "Your account has been successfully debited with Rs 299.00 on 20-Dec-26 towards Test Music for MERCHANTMANDATE AutoPay, RRN 600000000008-ICICI Bank.",
+    "expected": {
+      "ok": true,
+      "source": "icici/autopay-debit",
+      "amount": 299,
+      "type": "debit",
+      "channel": "upi",
+      "date": "2026-12-20",
+      "refNo": "600000000008",
+      "counterparty": "Test Music"
+    }
+  },
+  {
+    "note": "anonymized: NEFT credit",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Account XX123 credited:Rs. 10,000.00 on 15-Dec-26. Info NEFT-TESTN60000000001-TEST COMPANY. Available Balance is Rs. 10,000.00.",
+    "expected": {
+      "ok": true,
+      "source": "icici/neft-credit",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "neft",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "refNo": "TESTN60000000001",
+      "counterparty": "TEST COMPANY",
+      "balance": 10000
+    }
+  },
+  {
+    "note": "anonymized: NEFT credit, second sample",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Account XX456 credited:Rs. 500.00 on 01-Jan-27. Info NEFT-TESTN60000000002-TEST FUND. Available Balance is Rs. 1,500.00.",
+    "expected": {
+      "ok": true,
+      "source": "icici/neft-credit",
+      "amount": 500,
+      "type": "credit",
+      "channel": "neft",
+      "accountLast4": "456",
+      "date": "2027-01-01",
+      "refNo": "TESTN60000000002",
+      "counterparty": "TEST FUND",
+      "balance": 1500
+    }
+  },
+  {
+    "note": "anonymized: account credit",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Account XX123 credited:Rs. 10,000.00 on 15-Dec-26. Info INF*INFT*600000000009*123456. Available Balance is Rs. 10,000.00.",
+    "expected": {
+      "ok": true,
+      "source": "icici/account-credit",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "balance": 10000
+    }
+  },
+  {
+    "note": "anonymized: account credit, cash",
+    "sender": "VM-ICICIT",
+    "text": "Your ICICI Bank Account XX456 credited:Rs. 1,00,000.00 on 16-Dec-26. Info BY CASH -TEST. Available Balance is Rs. 1,50,000.00.",
+    "expected": {
+      "ok": true,
+      "source": "icici/account-credit",
+      "amount": 100000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "456",
+      "date": "2026-12-16",
+      "balance": 150000
+    }
+  },
+  {
+    "note": "anonymized: IMPS credit",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Account XX123 is credited with Rs 100,000.00 on 15-Dec-26 by Account linked to mobile number XXXXX12345. IMPS Ref. no. 600000000010.",
+    "expected": {
+      "ok": true,
+      "source": "icici/imps-credit",
+      "amount": 100000,
+      "type": "credit",
+      "channel": "imps",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "refNo": "600000000010"
+    }
+  },
+  {
+    "note": "anonymized: IMPS credit, second sample",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank Account XX456 is credited with Rs 1.00 on 16-Dec-26 by Account linked to mobile number XXXXX67890. IMPS Ref. no. 600000000011.",
+    "expected": {
+      "ok": true,
+      "source": "icici/imps-credit",
+      "amount": 1,
+      "type": "credit",
+      "channel": "imps",
+      "accountLast4": "456",
+      "date": "2026-12-16",
+      "refNo": "600000000011"
+    }
+  },
+  {
+    "note": "anonymized: UPI reversal",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, your ICICI Bank Account XXX123 has been credited with Rs 1000.00 on 15-Dec-26 as reversal of transaction with UPI: 600000000012.",
+    "expected": {
+      "ok": true,
+      "source": "icici/upi-reversal",
+      "amount": 1000,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "123",
+      "date": "2026-12-15",
+      "refNo": "600000000012"
+    }
+  },
+  {
+    "note": "anonymized: UPI reversal, second sample",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, your ICICI Bank Account XXX456 has been credited with Rs 75.00 on 17-Dec-26 as reversal of transaction with UPI: 600000000013.",
+    "expected": {
+      "ok": true,
+      "source": "icici/upi-reversal",
+      "amount": 75,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "456",
+      "date": "2026-12-17",
+      "refNo": "600000000013"
+    }
+  },
+  {
+    "note": "must NOT parse: declined, over limit",
+    "sender": "VM-ICICIT",
+    "text": "Transaction of INR 100.00 at UPI-60000000001 on ICICI Bank Credit Card XX1234 was declined due to insufficient credit limit. Available Credit Limit is INR 10.00",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: declined, older wording",
+    "sender": "VM-ICICIT",
+    "text": "Your transaction of INR 10.00 on ICICI Bank Credit Card XX1234 is declined due to insufficient limit. Limit available: INR 10.00.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: failed autopay",
+    "sender": "VM-ICICIT",
+    "text": "Your account is not debited with Rs 1.00 towards TEST APP for Autopay due to error code 1234, RRN 600000000014-ICICI Bank.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: upcoming autopay",
+    "sender": "VM-ICICIT",
+    "text": "Your account will be debited with Rs 100.00 on 15-Dec-26 towards TEST APP for AutoPay Upi Mandate, RRN 600000000015-ICICI Bank.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: upcoming autopay on credit account",
+    "sender": "VM-ICICIT",
+    "text": "ICICI Bank CREDIT Account XX123 will be debited for Rs 100.00 on 15-Dec-26 towards Autopay for TEST APP, Autopay Mandate Number test.user@ybl",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: collect request",
+    "sender": "VM-ICICIT",
+    "text": "Test App has requested money through Google-pay. On approval, Rs 1.00 will be debited from your Bank Account-ICICI Bank.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment via UPI",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, Payment of INR 123 has been received towards your ICICI Bank Credit Card XX1234 on 15-DEC-26 through UPI. Thank you.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-bill-payment",
+      "amount": 123,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment via BBPS",
+    "sender": "VM-ICICIT",
+    "text": "Payment of Rs 12000 has been received on your ICICI Bank Credit Card XX5678 through Bharat Bill Payment System on 16-DEC-26.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-bill-payment",
+      "amount": 12000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-16"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment, long card number",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, Payment of INR 500 has been received on your ICICI Bank Credit Card Account 4xxx1234 on 17-DEC-26.Thank you.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-bill-payment",
+      "amount": 500,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-17"
+    }
+  },
+  {
+    "note": "anonymized: card bill payment, short wording",
+    "sender": "VM-ICICIT",
+    "text": "Payment of Rs.1,000.00 received for ICICI Bank Credit Card no XX5678 on 18-DEC-26, Thank you.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-bill-payment",
+      "amount": 1000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-18"
+    }
+  },
+  {
+    "note": "anonymized: debit card standing instruction",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, we have successfully processed the payment of INR 10.00 for Test Music, as per the Standing Instruction X1Test1ID, on 15/12/2026 for your ICICI Bank Debit Card 1234. To manage your Standing Instructions, visit https://example.com/x",
+    "expected": {
+      "ok": true,
+      "source": "icici/debit-card-mandate",
+      "amount": 10,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "Test Music"
+    }
+  },
+  {
+    "note": "anonymized: debit card standing instruction, second sample",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, we have successfully processed the payment of INR 1,499.00 for TESTFLIX, as per the Standing Instruction X1Test2ID, on 20/12/2026 for your ICICI Bank Debit Card 5678. To manage your Standing Instructions, visit https://example.com/x",
+    "expected": {
+      "ok": true,
+      "source": "icici/debit-card-mandate",
+      "amount": 1499,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2026-12-20",
+      "counterparty": "TESTFLIX"
+    }
+  },
+  {
+    "note": "anonymized: card refund",
+    "sender": "BP-ICICIT-S",
+    "text": "Online Refund For UPI Test Shop refund of Rs 100.00 credited to your ICICI Bank Credit Card XX1234 on 15-DEC-26.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-refund",
+      "amount": 100,
+      "type": "credit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "note": "anonymized: card refund, second sample",
+    "sender": "BP-ICICIT-S",
+    "text": "Online Refund For UPI TEST MART refund of Rs 2,499.00 credited to your ICICI Bank Credit Card XX5678 on 19-DEC-26.",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-refund",
+      "amount": 2499,
+      "type": "credit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2026-12-19"
+    }
+  },
+  {
+    "note": "anonymized: card cashback",
+    "sender": "JD-ICICIT-S",
+    "text": "Congratulations! Rs 1.00 cashback credited to ICICI Bank Credit Card on 15-Dec-26. For details check Card statement",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-cashback",
+      "amount": 1,
+      "type": "credit",
+      "channel": "card",
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "note": "anonymized: card cashback, second sample",
+    "sender": "JD-ICICIT-S",
+    "text": "Hurray! Rs 75.00 cashback credited to ICICI Bank Credit Card on 21-Dec-26. For details check Card statement",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-cashback",
+      "amount": 75,
+      "type": "credit",
+      "channel": "card",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "note": "anonymized: card dues recovered from account",
+    "sender": "JD-ICICIT-S",
+    "text": "Your Savings Account XX123 has been debited with Rs 1,000.00 for outstanding dues on ICICI Bank Credit Card XX1234. For queries call on 1800 1234",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-dues-debit",
+      "amount": 1000,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "123"
+    }
+  },
+  {
+    "note": "anonymized: card dues recovered from account, second sample",
+    "sender": "JD-ICICIT-S",
+    "text": "Your Salary Account XX456 has been debited with Rs 250.00 for outstanding dues on ICICI Bank Credit Card XX5678. For queries call on 1800 1234",
+    "expected": {
+      "ok": true,
+      "source": "icici/card-dues-debit",
+      "amount": 250,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "456"
+    }
+  },
+  {
+    "note": "must NOT parse: upcoming debit card standing instruction",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, your payment of INR 10.00 for Test Music to be debited from your ICICI Bank Debit Card 1234, as per Standing Instruction X1Test1ID, is due by 15/12/2026.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: failed debit card standing instruction",
+    "sender": "VM-ICICIT",
+    "text": "Dear Customer, payment of INR 10.00 for Test Music for Standing Instruction X1Test1ID on your ICICI Bank Debit Card 1234 could not be processed.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: card bill due",
+    "sender": "VM-ICICIT",
+    "text": "Pay Total Due of Rs 1,000.00 or Minimum Due Rs 100.00 by 15-Dec-26 for ICICI Bank Credit Card XX1234.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: OTP",
+    "sender": "VM-ICICIT",
+    "text": "123456 is OTP for INR 500.00 transaction at TEST STORE on ICICI Bank Card XX1234. Do not share it with anyone.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  }
+]
