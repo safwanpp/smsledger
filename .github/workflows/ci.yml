@@ -30,6 +30,7 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      - run: npm run lint:templates
       - run: npm test
       - run: npm run build
       - name: Smoke test the built CLI

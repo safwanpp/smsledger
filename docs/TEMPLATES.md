@@ -55,4 +55,4 @@ npm run --silent cli -- parse "<sms text>" --sender AX-HDFCBK --debug
 1. Add `templates/<bank>.yaml`.
 2. Add `corpus/<bank>.json` with **at least 2 samples per pattern** and **1 OTP/promo that must NOT parse**.
 3. **Anonymize** every sample: fake names, fake last-4, fake ref numbers, rounded amounts. Never paste real personal data.
-4. `npm test` passes.
+4. `npm run lint:templates` and `npm test` pass.

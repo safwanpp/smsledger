@@ -10,6 +10,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
+    "lint:templates": "tsc -p tsconfig.tools.json && tsx tools/lint-templates.ts",
     "cli": "tsx src/cli.ts"
   },
   "engines": { "node": ">=20" },

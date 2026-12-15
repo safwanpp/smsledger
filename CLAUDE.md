@@ -28,6 +28,7 @@ TypeScript (strict), Node 20+, ESM, Vitest, `yaml`. No framework.
 ```
 npm install
 npm test          # runs engine + corpus tests
+npm run lint:templates   # checks templates, merchants and corpus
 npm run build     # tsc -> dist/
 npm run cli -- parse "<sms text>" --sender AX-HDFCBK
 ```
@@ -43,6 +44,7 @@ src/cli.ts         CLI (parse, parse-file, --unparsed, --debug)
 templates/*.yaml   one file per bank, plus merchants.yaml
 corpus/*.json      anonymized samples + expected output
 tests/             vitest
+tools/             template linter (not published)
 docs/              SCHEMA.md, TEMPLATES.md
 ```
 
@@ -53,7 +55,7 @@ docs/              SCHEMA.md, TEMPLATES.md
 - [ ] 3. Add templates for SBI, ICICI, Axis, Kotak (debit, credit, UPI, card). Done: SBI, SBI Card, ICICI, Federal. Open: Axis, Kotak, HDFC verification. Ask the maintainer for anonymized real samples, since the HDFC samples here are illustrative and must be verified against real formats.
 - [x] 4. Expand `merchant.ts`: strip VPA handles, map known merchants (Swiggy, Zomato, Amazon, etc.) via `templates/merchants.yaml`, add `category`.
 - [x] 5. Add `unparsed` handling + a `--debug` flag showing which patterns were tried.
-- [ ] 6. Template linter: `npm run lint:templates` validates YAML schema, named groups, and that each pattern has corpus coverage.
+- [x] 6. Template linter: `npm run lint:templates` validates YAML schema, named groups, and that each pattern has corpus coverage.
 - [ ] 7. Web playground (`playground/`, static page, bundles engine, runs fully in browser).
 - [ ] 8. Docs: contributor guide "add your bank in 10 minutes", GitHub issue template for "bank not supported".
 - [ ] 9. Publish to npm. (GitHub Actions CI: done, `.github/workflows/ci.yml`.)

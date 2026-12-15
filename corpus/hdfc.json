@@ -139,14 +139,14 @@
   {
     "note": "synthetic: payee name imitating date and ref does not override the real ones",
     "sender": "AX-HDFCBK",
-    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SHOP On 01/01/26 Ref 999999999999\nOn 15/12/26\nRef 600000000001",
-    "expected": { "ok": true, "amount": 250, "counterparty": "SHOP On 01/01/26 Ref 999999999999", "date": "2026-12-15", "refNo": "600000000001" }
+    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SHOP On 01/01/26 Ref 900000000009\nOn 15/12/26\nRef 600000000001",
+    "expected": { "ok": true, "source": "hdfc/upi-debit", "amount": 250, "counterparty": "SHOP On 01/01/26 Ref 900000000009", "date": "2026-12-15", "refNo": "600000000001" }
   },
   {
     "note": "synthetic: merchant name imitating a date does not override the real one",
     "sender": "AX-HDFCBK",
     "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at SHOP on 01-01-2026 on 11-12-2026",
-    "expected": { "ok": true, "amount": 320, "counterparty": "SHOP on 01-01-2026", "date": "2026-12-11" }
+    "expected": { "ok": true, "source": "hdfc/card-debit", "amount": 320, "counterparty": "SHOP on 01-01-2026", "date": "2026-12-11" }
   },
   {
     "note": "synthetic: sender ID with category suffix",
