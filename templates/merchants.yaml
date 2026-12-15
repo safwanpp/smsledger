@@ -1,0 +1,109 @@
+# Known merchants. Add yours here; no code changes needed.
+#
+# A merchant matches when the name in the SMS STARTS with one of its `match` texts, as whole words.
+# Case and punctuation are ignored, and for a UPI ID only the part before @ is used.
+# The longest match wins. Use distinctive text: "indigo" would also match "Indigo Paints".
+# Leave out `category` when the name does not tell you what was bought (wallets, banks).
+
+categories:
+  - food
+  - groceries
+  - shopping
+  - travel
+  - fuel
+  - bills
+  - entertainment
+  - digital
+  - health
+  - investments
+
+# Skipped when they come before the real name, as in "PAYU*SWIGGY".
+gateways: [payu, razorpay, rzp, raz, billdesk, ccavenue, cashfree, paytm, phonepe, www]
+
+merchants:
+  # food
+  - { name: Swiggy, category: food, match: [swiggy, swiggystores, swiggyupi] }
+  - { name: Zomato, category: food, match: [zomato, zomatoonline, zomato online, eternal limited] }
+  - { name: "Domino's", category: food, match: [dominos, domino s, jubilant foodworks] }
+  - { name: "McDonald's", category: food, match: [mcdonalds, mcdonald s] }
+  - { name: KFC, category: food, match: [kfc] }
+  - { name: Pizza Hut, category: food, match: [pizza hut, pizzahut] }
+  - { name: Burger King, category: food, match: [burger king, burgerking] }
+  - { name: Starbucks, category: food, match: [starbucks, tata starbucks] }
+
+  # groceries
+  - { name: Swiggy Instamart, category: groceries, match: [swiggy instamart, swiggyinstamart, instamart] }
+  - { name: Blinkit, category: groceries, match: [blinkit, grofers] }
+  - { name: Zepto, category: groceries, match: [zepto, zeptonow] }
+  - { name: BigBasket, category: groceries, match: [bigbasket, big basket] }
+  - { name: JioMart, category: groceries, match: [jiomart, jio mart] }
+  - { name: DMart, category: groceries, match: [dmart, d mart, avenue supermarts] }
+
+  # shopping
+  - { name: Amazon, category: shopping, match: [amazon, amazonin] }
+  - { name: Flipkart, category: shopping, match: [flipkart] }
+  - { name: Myntra, category: shopping, match: [myntra] }
+  - { name: Meesho, category: shopping, match: [meesho] }
+  - { name: AJIO, category: shopping, match: [ajio] }
+  - { name: Nykaa, category: shopping, match: [nykaa] }
+  - { name: Croma, category: shopping, match: [croma] }
+  - { name: Reliance Digital, category: shopping, match: [reliance digital] }
+  - { name: Decathlon, category: shopping, match: [decathlon] }
+  - { name: IKEA, category: shopping, match: [ikea] }
+
+  # travel
+  - { name: Uber, category: travel, match: [uber, uber india, uberindia] }
+  - { name: Ola, category: travel, match: [olacabs, ola cabs, ani technologies] }
+  - { name: Rapido, category: travel, match: [rapido, roppen transportation] }
+  - { name: IRCTC, category: travel, match: [irctc, indian railway catering] }
+  - { name: redBus, category: travel, match: [redbus, red bus] }
+  - { name: MakeMyTrip, category: travel, match: [makemytrip, make my trip] }
+  - { name: Goibibo, category: travel, match: [goibibo] }
+  - { name: Cleartrip, category: travel, match: [cleartrip] }
+  - { name: IndiGo, category: travel, match: [interglobe aviation, indigo airlines, goindigo] }
+  - { name: Air India, category: travel, match: [air india, airindia] }
+
+  # fuel
+  - { name: Indian Oil, category: fuel, match: [indian oil, indianoil, iocl] }
+  - { name: HP Petrol, category: fuel, match: [hindustan petroleum, hpcl] }
+  - { name: Bharat Petroleum, category: fuel, match: [bharat petroleum, bpcl] }
+
+  # bills
+  - { name: Airtel, category: bills, match: [airtel, airtelprepaid, airtelpostpaid, bharti airtel] }
+  - { name: Jio, category: bills, match: [reliance jio, jio prepaid, jioprepaid, jio recharge, jio platforms] }
+  - { name: Vi, category: bills, match: [vodafone idea, vodafoneidea, vi prepaid, vi postpaid] }
+  - { name: BSNL, category: bills, match: [bsnl] }
+  - { name: KSEB, category: bills, match: [kseb, ksebl, kerala state electricity] }
+  - { name: BESCOM, category: bills, match: [bescom] }
+  - { name: Tata Power, category: bills, match: [tata power, tatapower] }
+
+  # entertainment
+  - { name: Netflix, category: entertainment, match: [netflix] }
+  - { name: Spotify, category: entertainment, match: [spotify] }
+  - { name: JioHotstar, category: entertainment, match: [jiohotstar, jio hotstar, hotstar, disney hotstar] }
+  - { name: BookMyShow, category: entertainment, match: [bookmyshow, book my show, bigtree entertainment] }
+  - { name: PVR INOX, category: entertainment, match: [pvr, pvr inox, inox leisure] }
+  - { name: Prime Video, category: entertainment, match: [prime video, primevideo, amazon prime] }
+  - { name: YouTube, category: entertainment, match: [youtube, google youtube, youtubepremium] }
+
+  # digital
+  - { name: Google Play, category: digital, match: [google play, googleplay, playstore] }
+  - { name: Apple, category: digital, match: [apple services, apple media services, apple com bill, appleservices] }
+
+  # health
+  - { name: Apollo Pharmacy, category: health, match: [apollo pharmacy, apollopharmacy] }
+  - { name: PharmEasy, category: health, match: [pharmeasy] }
+  - { name: Tata 1mg, category: health, match: [tata 1mg, 1mg] }
+  - { name: Netmeds, category: health, match: [netmeds] }
+
+  # investments
+  - { name: Zerodha, category: investments, match: [zerodha] }
+  - { name: Groww, category: investments, match: [groww, nextbillion technology] }
+  - { name: Upstox, category: investments, match: [upstox] }
+
+  # Names that do not say what was bought
+  - { name: Amazon Pay, match: [amazon pay, amazonpay] }
+  - { name: Paytm, match: [paytm] }
+  - { name: PhonePe, match: [phonepe] }
+  - { name: Google Pay, match: [google pay, googlepay] }
+  - { name: Airtel Payments Bank, match: [airtel payments bank] }

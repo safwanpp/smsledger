@@ -16,7 +16,7 @@ parseSms(
 //   transaction: {
 //     amount: 250, currency: 'INR', type: 'debit', channel: 'upi',
 //     bank: 'HDFC Bank', accountLast4: '1234',
-//     counterparty: 'SWIGGY', merchant: 'Swiggy',
+//     counterparty: 'SWIGGY', merchant: 'Swiggy', category: 'food',
 //     date: '2026-12-15', refNo: '600000000001', source: 'hdfc/upi-debit'
 //   }
 // }
@@ -51,6 +51,10 @@ Early, and not on npm yet; clone the repo to try it. Supported banks:
 Covers UPI, debit card, credit card, ATM, NEFT, IMPS, refunds and credit card bill payments. Declined and upcoming payments are never reported as transactions.
 
 A card bill payment and the bank debit that paid it are two SMS, so both are returned. See [avoiding double counting](docs/SCHEMA.md#avoiding-double-counting). See `docs/TEMPLATES.md` to add yours.
+
+## Add a merchant
+
+Add one line to [templates/merchants.yaml](templates/merchants.yaml). No code changes needed. Merchants that are not listed keep their cleaned-up name and get no `category`.
 
 ## Add your bank
 

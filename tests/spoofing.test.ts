@@ -22,7 +22,7 @@ function patternFor(source: string): RegExp {
 }
 
 function withoutName(transaction: object) {
-  const { counterparty, merchant, ...rest } = transaction as Record<string, unknown>;
+  const { counterparty, merchant, category, ...rest } = transaction as Record<string, unknown>;
   return rest;
 }
 

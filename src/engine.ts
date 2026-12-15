@@ -2,8 +2,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
-import { cleanMerchant } from './merchant.js';
+import { compileMerchants, resolveMerchant, type CompiledMerchants } from './merchant.js';
 import type {
+  MerchantsDef,
   ParseOptions,
   ParseResult,
   PatternDef,
@@ -41,6 +42,11 @@ export function loadTemplates(dir: string = defaultTemplatesDir()): CompiledTemp
     .filter((f) => f.endsWith('.yaml') && f !== 'merchants.yaml')
     .sort()
     .map((f) => compileTemplate(parseYaml(readFileSync(join(dir, f), 'utf8')) as TemplateDef));
+}
+
+export function loadMerchants(dir: string = defaultTemplatesDir()): CompiledMerchants {
+  const yaml = readFileSync(join(dir, 'merchants.yaml'), 'utf8');
+  return compileMerchants(parseYaml(yaml) as MerchantsDef);
 }
 
 /** Matches the whole sender ID, allowing the operator prefix (AX-) and category suffix (-S). */
@@ -100,9 +106,14 @@ export function parseDate(value: string, format = 'dd/MM/yy'): string | undefine
 
 export class Parser {
   private templates: CompiledTemplate[];
+  private merchants: CompiledMerchants;
 
-  constructor(templates: CompiledTemplate[] = loadTemplates()) {
+  constructor(
+    templates: CompiledTemplate[] = loadTemplates(),
+    merchants: CompiledMerchants = loadMerchants(),
+  ) {
     this.templates = templates;
+    this.merchants = merchants;
   }
 
   parse(text: string, opts: ParseOptions = {}): ParseResult {
@@ -143,7 +154,7 @@ export class Parser {
     if (g.account) txn.accountLast4 = g.account.slice(-4);
     if (g.counterparty) {
       txn.counterparty = g.counterparty.trim();
-      txn.merchant = cleanMerchant(txn.counterparty);
+      Object.assign(txn, resolveMerchant(txn.counterparty, this.merchants));
     }
     if (g.date) {
       const iso = parseDate(g.date, p.date_format);

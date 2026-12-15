@@ -2,8 +2,15 @@ import { Parser } from './engine.js';
 import type { ParseOptions, ParseResult } from './types.js';
 
 export * from './types.js';
-export { Parser, loadTemplates, compileTemplate, parseDate, parseAmount } from './engine.js';
-export { cleanMerchant } from './merchant.js';
+export {
+  Parser,
+  loadTemplates,
+  loadMerchants,
+  compileTemplate,
+  parseDate,
+  parseAmount,
+} from './engine.js';
+export { cleanMerchant, compileMerchants, resolveMerchant } from './merchant.js';
 
 let shared: Parser | undefined;
 

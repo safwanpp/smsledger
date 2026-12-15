@@ -22,6 +22,8 @@ export interface ParsedTransaction {
   counterparty?: string;
   /** Cleaned merchant / person name */
   merchant?: string;
+  /** Spending category from templates/merchants.yaml, only for known merchants */
+  category?: string;
   /** ISO date YYYY-MM-DD */
   date?: string;
   /** UPI ref / UTR / RRN etc. */
@@ -59,4 +61,11 @@ export interface TemplateDef {
   /** Regex sources matched against the SMS sender ID */
   senders: string[];
   patterns: PatternDef[];
+}
+
+export interface MerchantsDef {
+  categories: string[];
+  /** Payment gateway words to skip when they come before the merchant name */
+  gateways: string[];
+  merchants: { name: string; category?: string; match: string[] }[];
 }

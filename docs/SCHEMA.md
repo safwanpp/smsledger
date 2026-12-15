@@ -18,7 +18,8 @@
 | `bank` | string | Display name, e.g. "HDFC Bank". |
 | `accountLast4` | string? | Last 4 digits of account or card. Shorter if the SMS shows fewer (ICICI shows 3). |
 | `counterparty` | string? | Raw string from the SMS (merchant, VPA, person). |
-| `merchant` | string? | Cleaned name derived from `counterparty`. |
+| `merchant` | string? | Known merchant name, or a cleaned-up `counterparty`. |
+| `category` | string? | Only for merchants listed in `templates/merchants.yaml`, e.g. `food`. Never guessed. |
 | `date` | string? | ISO `YYYY-MM-DD`. Omitted if the SMS has no parseable date. |
 | `refNo` | string? | UPI ref / UTR / RRN. |
 | `balance` | number? | Balance after transaction, if present. |
@@ -29,7 +30,7 @@
 - Never emit a transaction without `amount`, `type` and `channel`.
 - OTPs, promos, balance enquiries and mandate reminders must return `ok: false`.
 - Unknown fields are omitted, never `null` or empty strings.
-- Future (planned): `category`, `time`, `isRefund`, `cardNetwork`.
+- Future (planned): `time`, `isRefund`, `cardNetwork`.
 
 ## Avoiding double counting
 
