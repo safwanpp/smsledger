@@ -105,5 +105,53 @@
     "sender": "AX-HDFCBK",
     "text": "Get a pre-approved loan up to Rs.5,00,000 today. Click the link to apply.",
     "expected": { "ok": false, "reason": "no_pattern_match" }
+  },
+  {
+    "note": "must NOT parse: lookalike sender",
+    "sender": "AX-HDFCBKX",
+    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SWIGGY\nOn 15/12/26\nRef 600000000001",
+    "expected": { "ok": false, "reason": "no_sender_match" }
+  },
+  {
+    "note": "must NOT parse: sender ID embedded in longer sender",
+    "sender": "AX-NOTHDFCBK",
+    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SWIGGY\nOn 15/12/26\nRef 600000000001",
+    "expected": { "ok": false, "reason": "no_sender_match" }
+  },
+  {
+    "note": "must NOT parse: transaction text quoted inside another message",
+    "sender": "AX-HDFCBK",
+    "text": "Beware of fake alerts such as: Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO on 11-12-2026",
+    "expected": { "ok": false, "reason": "no_pattern_match" }
+  },
+  {
+    "note": "must NOT parse: declined card spend",
+    "sender": "AX-HDFCBK",
+    "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO on 11-12-2026 was declined",
+    "expected": { "ok": false, "reason": "no_pattern_match" }
+  },
+  {
+    "note": "must NOT parse: failed UPI debit",
+    "sender": "AX-HDFCBK",
+    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SWIGGY\nOn 15/12/26\nRef 600000000001\nTransaction failed",
+    "expected": { "ok": false, "reason": "no_pattern_match" }
+  },
+  {
+    "note": "synthetic: payee name imitating date and ref does not override the real ones",
+    "sender": "AX-HDFCBK",
+    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SHOP On 01/01/26 Ref 999999999999\nOn 15/12/26\nRef 600000000001",
+    "expected": { "ok": true, "amount": 250, "counterparty": "SHOP On 01/01/26 Ref 999999999999", "date": "2026-12-15", "refNo": "600000000001" }
+  },
+  {
+    "note": "synthetic: merchant name imitating a date does not override the real one",
+    "sender": "AX-HDFCBK",
+    "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at SHOP on 01-01-2026 on 11-12-2026",
+    "expected": { "ok": true, "amount": 320, "counterparty": "SHOP on 01-01-2026", "date": "2026-12-11" }
+  },
+  {
+    "note": "synthetic: sender ID with category suffix",
+    "sender": "AX-HDFCBK-S",
+    "text": "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO on 11-12-2026",
+    "expected": { "ok": true, "amount": 320, "source": "hdfc/card-debit" }
   }
 ]

@@ -13,6 +13,9 @@ import type {
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
+// Wording that means no money moved, even if the rest looks like a transaction.
+const NOT_COMPLETED = /\b(?:declined|failed|unsuccessful)\b/i;
+
 interface CompiledPattern {
   def: PatternDef;
   re: RegExp;
@@ -35,11 +38,16 @@ export function loadTemplates(dir: string = defaultTemplatesDir()): CompiledTemp
     .map((f) => compileTemplate(parseYaml(readFileSync(join(dir, f), 'utf8')) as TemplateDef));
 }
 
+/** Matches the whole sender ID, allowing the operator prefix (AX-) and category suffix (-S). */
+function compileSender(source: string): RegExp {
+  return new RegExp(`^(?:[A-Z]{2}-)?(?:${source})(?:-[A-Z])?$`, 'i');
+}
+
 export function compileTemplate(def: TemplateDef): CompiledTemplate {
   return {
     def,
-    senders: def.senders.map((s) => new RegExp(s, 'i')),
-    patterns: def.patterns.map((p) => ({ def: p, re: new RegExp(p.regex, 'i') })),
+    senders: def.senders.map(compileSender),
+    patterns: def.patterns.map((p) => ({ def: p, re: new RegExp(`^(?:${p.regex})`, 'i') })),
   };
 }
 
@@ -96,10 +104,12 @@ export class Parser {
     const sms = normalize(text);
 
     let candidates = this.templates;
-    if (opts.sender) {
+    if (opts.sender !== undefined) {
       candidates = this.templates.filter((t) => t.senders.some((r) => r.test(opts.sender!)));
       if (candidates.length === 0) return { ok: false, reason: 'no_sender_match' };
     }
+
+    if (NOT_COMPLETED.test(sms)) return { ok: false, reason: 'no_pattern_match' };
 
     for (const t of candidates) {
       for (const p of t.patterns) {

@@ -43,6 +43,10 @@ describe('helpers', () => {
   it('parseDate accepts a leap day', () => {
     expect(parseDate('29/02/28')).toBe('2028-02-29');
   });
+  it('empty sender matches no template instead of trying all of them', () => {
+    const r = parser.parse('Sent Rs.1', { sender: '' });
+    expect(r).toEqual({ ok: false, reason: 'no_sender_match' });
+  });
   it('unknown sender returns no_sender_match', () => {
     const r = parser.parse('Sent Rs.1', { sender: 'XX-NOBANK' });
     expect(r).toEqual({ ok: false, reason: 'no_sender_match' });

@@ -5,7 +5,7 @@ A template is one YAML file in `templates/`. No code changes needed.
 ```yaml
 id: hdfc                 # short unique id, lowercase
 bank: HDFC Bank          # display name
-senders:                 # regexes matched against the SMS sender ID (e.g. AX-HDFCBK)
+senders:                 # regexes for the sender header, without AX- prefix or -S suffix
   - 'HDFCBK'
 patterns:
   - id: upi-debit        # unique within the template
@@ -19,6 +19,10 @@ patterns:
 
 - The SMS is **normalized first**: all whitespace (newlines, tabs, repeated spaces) is collapsed to a single space. Write patterns against single-spaced text.
 - Matching is case-insensitive.
+- Patterns are anchored to the **start** of the message, so include any opening words ("Dear Customer, ...").
+- Senders must match the whole ID. The engine allows the operator prefix (`AX-`) and category suffix (`-S`) for you.
+- Messages containing "declined", "failed" or "unsuccessful" never parse.
+- If `date` or `ref` comes after `counterparty`, end the pattern with a `(?!...)` that forbids a later repeat of those fields. The last occurrence then wins, so a payee name cannot fake them. See `templates/hdfc.yaml`.
 - Use **named groups**. Recognized names:
 
 | Group | Required | Meaning |
