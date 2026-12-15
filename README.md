@@ -1,0 +1,61 @@
+# smsledger
+
+Turn Indian bank, UPI and card SMS into clean, structured transactions. **Offline. No cloud. No tracking.**
+
+```ts
+import { parseSms } from 'smsledger';
+
+parseSms(
+  'Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SWIGGY\nOn 15/12/26\nRef 600000000001',
+  { sender: 'AX-HDFCBK' }
+);
+// {
+//   ok: true,
+//   transaction: {
+//     amount: 250, currency: 'INR', type: 'debit', channel: 'upi',
+//     bank: 'HDFC Bank', accountLast4: '1234',
+//     counterparty: 'SWIGGY', merchant: 'Swiggy',
+//     date: '2026-12-15', refNo: '600000000001', source: 'hdfc/upi-debit'
+//   }
+// }
+```
+
+## CLI
+
+From a clone of this repo:
+
+```
+npm run --silent cli -- parse "<sms text>" --sender AX-HDFCBK
+npm run --silent cli -- parse-file messages.txt
+```
+
+`parse` prints one JSON result. `parse-file` expects messages separated by blank lines and prints a JSON array, one result per message, in order. `--sender` is optional and, for `parse-file`, applies to every message.
+
+Exit codes: `0` success, `1` `parse` found no transaction, `2` usage or file error. `parse-file` exits `0` even if some messages did not parse; check each result's `ok`.
+
+## Why
+
+Every expense tracker in India re-invents SMS parsing, privately and badly. This is one shared, open, well-tested parser, where adding a bank means adding a YAML file.
+
+## Status
+
+Early, and not on npm yet; clone the repo to try it. Supported banks: HDFC (illustrative templates, being verified). See `docs/TEMPLATES.md` to add yours.
+
+## Add your bank
+
+1. Write `templates/<bank>.yaml` (see [docs/TEMPLATES.md](docs/TEMPLATES.md)).
+2. Add anonymized samples to `corpus/<bank>.json`.
+3. `npm test`, then open a PR.
+
+**Never submit real SMS.** Anonymize names, account digits, ref numbers and amounts.
+
+## Develop
+
+```
+npm install
+npm test
+```
+
+## License
+
+MIT
