@@ -22,14 +22,14 @@ patterns:
 - Patterns are anchored to the **start** of the message, so include any opening words ("Dear Customer, ...").
 - Senders must match the whole ID. The engine allows the operator prefix (`AX-`) and category suffix (`-S`) for you.
 - If "declined", "failed" or "unsuccessful" appears **after** the text your pattern matched, the message does not parse. A payee name may contain those words (`FAILED STORES`), but not end with one or read like a status (`ZOMATO was declined`); those fail to parse.
-- If `date` or `ref` comes after `counterparty`, end the pattern with a `(?!...)` that forbids a later repeat of those fields. The last occurrence then wins, so a payee name cannot fake them. See `templates/hdfc.yaml`.
+- Write `counterparty` as a greedy `.+`, never a lazy `.+?`. If a payee name imitates the fields after it, greedy matching picks the last, real ones. `tests/spoofing.test.ts` checks this for every sample.
 - Use **named groups**. Recognized names:
 
 | Group | Required | Meaning |
 |---|---|---|
 | `amount` | yes | Digits with optional commas / decimals. No currency symbol. |
 | `account` | no | Last 4+ digits (last 4 are kept). |
-| `counterparty` | no | Merchant, VPA or person. Use a lazy `.+?` anchored by the next literal word. |
+| `counterparty` | no | Merchant, VPA or person. Use a greedy `.+` anchored by the next literal words. |
 | `date` | no | Parsed using `date_format`. |
 | `ref` | no | UPI ref / UTR / RRN. |
 | `balance` | no | Balance after transaction. |
