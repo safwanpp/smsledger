@@ -1,0 +1,62 @@
+export type TxnType = 'debit' | 'credit';
+
+export type Channel =
+  | 'upi'
+  | 'card'
+  | 'neft'
+  | 'imps'
+  | 'rtgs'
+  | 'atm'
+  | 'cheque'
+  | 'other';
+
+export interface ParsedTransaction {
+  amount: number;
+  currency: 'INR';
+  type: TxnType;
+  channel: Channel;
+  bank: string;
+  /** Last 4 digits of the account or card, if present in the SMS */
+  accountLast4?: string;
+  /** Raw counterparty string as it appeared in the SMS */
+  counterparty?: string;
+  /** Cleaned merchant / person name */
+  merchant?: string;
+  /** ISO date YYYY-MM-DD */
+  date?: string;
+  /** UPI ref / UTR / RRN etc. */
+  refNo?: string;
+  /** Available balance after the transaction, if present */
+  balance?: number;
+  /** Which template + pattern produced this result, e.g. "hdfc/upi-debit" */
+  source: string;
+}
+
+export type ParseFailureReason = 'no_sender_match' | 'no_pattern_match';
+
+export type ParseResult =
+  | { ok: true; transaction: ParsedTransaction }
+  | { ok: false; reason: ParseFailureReason };
+
+export interface ParseOptions {
+  /** SMS sender ID, e.g. "AX-HDFCBK". If omitted, all templates are tried. */
+  sender?: string;
+}
+
+export interface PatternDef {
+  id: string;
+  type: TxnType;
+  channel: Channel;
+  /** Regex source. Use named groups: amount, account, counterparty, date, ref, balance */
+  regex: string;
+  /** Date format tokens: dd, MM, MMM, yy, yyyy. Default "dd/MM/yy" */
+  date_format?: string;
+}
+
+export interface TemplateDef {
+  id: string;
+  bank: string;
+  /** Regex sources matched against the SMS sender ID */
+  senders: string[];
+  patterns: PatternDef[];
+}

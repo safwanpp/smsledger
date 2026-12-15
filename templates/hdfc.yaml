@@ -1,0 +1,25 @@
+# HDFC Bank
+# NOTE: wording below is ILLUSTRATIVE. Verify against real (anonymized) messages before release.
+id: hdfc
+bank: HDFC Bank
+senders:
+  - 'HDFCBK'
+  - 'HDFCBN'
+patterns:
+  - id: upi-debit
+    type: debit
+    channel: upi
+    date_format: 'dd/MM/yy'
+    regex: 'Sent Rs\.?\s?(?<amount>[\d,]+(?:\.\d{1,2})?) From HDFC Bank A/C \*?(?<account>\d{4}) To (?<counterparty>.+?) On (?<date>\d{2}/\d{2}/\d{2}) Ref (?<ref>\d+)'
+
+  - id: upi-credit
+    type: credit
+    channel: upi
+    date_format: 'dd-MM-yy'
+    regex: 'Credit Alert! Rs\.?\s?(?<amount>[\d,]+(?:\.\d{1,2})?) credited to HDFC Bank A/C (?:XX|\*)?(?<account>\d{4}) on (?<date>\d{2}-\d{2}-\d{2}) from VPA (?<counterparty>\S+) \(UPI (?<ref>\d+)\)'
+
+  - id: card-debit
+    type: debit
+    channel: card
+    date_format: 'dd-MM-yyyy'
+    regex: 'Rs\.?\s?(?<amount>[\d,]+(?:\.\d{1,2})?) spent on HDFC Bank Card (?:XX|\*)?(?<account>\d{4}) at (?<counterparty>.+?) on (?<date>\d{2}-\d{2}-\d{4})'

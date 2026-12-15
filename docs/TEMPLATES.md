@@ -1,0 +1,46 @@
+# Writing a bank template
+
+A template is one YAML file in `templates/`. No code changes needed.
+
+```yaml
+id: hdfc                 # short unique id, lowercase
+bank: HDFC Bank          # display name
+senders:                 # regexes matched against the SMS sender ID (e.g. AX-HDFCBK)
+  - 'HDFCBK'
+patterns:
+  - id: upi-debit        # unique within the template
+    type: debit          # debit | credit
+    channel: upi         # upi | card | neft | imps | rtgs | atm | cheque | other
+    date_format: 'dd/MM/yy'
+    regex: 'Sent Rs\.?\s?(?<amount>[\d,]+(?:\.\d{1,2})?) From ... On (?<date>\d{2}/\d{2}/\d{2}) Ref (?<ref>\d+)'
+```
+
+## Regex rules
+
+- The SMS is **normalized first**: all whitespace (newlines, tabs, repeated spaces) is collapsed to a single space. Write patterns against single-spaced text.
+- Matching is case-insensitive.
+- Use **named groups**. Recognized names:
+
+| Group | Required | Meaning |
+|---|---|---|
+| `amount` | yes | Digits with optional commas / decimals. No currency symbol. |
+| `account` | no | Last 4+ digits (last 4 are kept). |
+| `counterparty` | no | Merchant, VPA or person. Use a lazy `.+?` anchored by the next literal word. |
+| `date` | no | Parsed using `date_format`. |
+| `ref` | no | UPI ref / UTR / RRN. |
+| `balance` | no | Balance after transaction. |
+
+- Anchor on distinctive literal words so promo / OTP messages can't match.
+- Prefer several narrow patterns over one clever one.
+- Order matters: the first matching pattern wins.
+
+## Date tokens
+
+`dd`, `MM`, `MMM` (Jan, Feb...), `yy` (20xx), `yyyy`, plus any separators. Examples: `dd/MM/yy`, `dd-MM-yyyy`, `dd-MMM-yy`.
+
+## Checklist for a new bank PR
+
+1. Add `templates/<bank>.yaml`.
+2. Add `corpus/<bank>.json` with **at least 2 samples per pattern** and **1 OTP/promo that must NOT parse**.
+3. **Anonymize** every sample: fake names, fake last-4, fake ref numbers, rounded amounts. Never paste real personal data.
+4. `npm test` passes.
