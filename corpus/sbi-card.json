@@ -1,0 +1,122 @@
+[
+  {
+    "note": "anonymized: card spend",
+    "sender": "AX-SBICRD",
+    "text": "Rs.100.00 spent on your SBI Credit Card ending 1234 at TEST STORE on 15/12/26. Trxn. not done by you? Report at https://example.com/x",
+    "expected": {
+      "ok": true,
+      "source": "sbi-card/card-debit",
+      "amount": 100,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "TEST STORE"
+    }
+  },
+  {
+    "note": "anonymized: card spend, second sample",
+    "sender": "VM-SBICRD-S",
+    "text": "Rs.12,499.00 spent on your SBI Credit Card ending 5678 at Test Online Mart on 02/01/27. Trxn. not done by you? Report at https://example.com/x",
+    "expected": {
+      "ok": true,
+      "source": "sbi-card/card-debit",
+      "amount": 12499,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2027-01-02",
+      "counterparty": "Test Online Mart"
+    }
+  },
+  {
+    "note": "anonymized: e-mandate debit",
+    "sender": "AX-SBICRD",
+    "text": "Transaction of Rs.1,000.00 at TESTFLIX against E-mandate (SiHub ID - TestId1) registered by you at merchant has been debited to your SBI Credit Card ending 1234 on 15-12-26. To manage E-mandate, click: https://example.com/x",
+    "expected": {
+      "ok": true,
+      "source": "sbi-card/emandate-debit",
+      "amount": 1000,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "TESTFLIX"
+    }
+  },
+  {
+    "note": "anonymized: e-mandate debit, second sample",
+    "sender": "AX-SBICRD",
+    "text": "Transaction of Rs.199.00 at Test Music against E-mandate (SiHub ID - TestId2) registered by you at merchant has been debited to your SBI Credit Card ending 5678 on 20-12-26. To manage E-mandate, click: https://example.com/x",
+    "expected": {
+      "ok": true,
+      "source": "sbi-card/emandate-debit",
+      "amount": 199,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2026-12-20",
+      "counterparty": "Test Music"
+    }
+  },
+  {
+    "note": "must NOT parse: declined, over limit",
+    "sender": "AX-SBICRD",
+    "text": "Dear SBI Cardholder, Trxn of Rs.10,000.00 on Card ending with XX1234 at TEST STORE has been declined due to insufficient credit limit on 15-12-26. Your current available limit is Rs.1,000.00.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: declined, online use off",
+    "sender": "AX-SBICRD",
+    "text": "Trxn. of Rs.10,000.00 at TEST STORE on 15-12-26 with your credit card ending 1234 was declined as Domestic Online usage is not enabled on your card. - SBI Card",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: upcoming e-mandate",
+    "sender": "AX-SBICRD",
+    "text": "Dear Customer, your payment of INR 1000.00 at TEST APP Ltd  is due on 15/12/2026 and will be processed through your credit card ending 1234 as per E-Mandate (SiHub ID: TestId1) registered by you.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "anonymized: bill payment received",
+    "sender": "AX-SBICRD",
+    "text": "We have received payment of Rs.10,000.00 via UPI & the same has been credited to your SBI Credit Card. Your available limit is Rs.10,000.00.",
+    "expected": {
+      "ok": true,
+      "source": "sbi-card/card-bill-payment",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "other"
+    }
+  },
+  {
+    "note": "anonymized: bill payment received, second sample",
+    "sender": "VM-SBICRD-S",
+    "text": "We have received payment of Rs.2,500.50 via NEFT & the same has been credited to your SBI Credit Card. Your available limit is Rs.50,000.00.",
+    "expected": {
+      "ok": true,
+      "source": "sbi-card/card-bill-payment",
+      "amount": 2500.5,
+      "type": "credit",
+      "channel": "other"
+    }
+  },
+  {
+    "note": "must NOT parse: statement",
+    "sender": "AX-SBICRD",
+    "text": "E-statement of SBI Credit Card ending XX12 dated 15/12/2026 has been mailed. Total Amt Due Rs 1200; Min Amt Due Rs 100; Payable by 30/12/2026.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  }
+]

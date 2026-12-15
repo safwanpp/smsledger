@@ -1,0 +1,24 @@
+# SBI Card credit cards. Bank accounts are in sbi.yaml.
+# Wording taken from real messages with all personal data replaced.
+id: sbi-card
+bank: SBI Card
+senders:
+  - 'SBICRD'
+patterns:
+  - id: card-debit
+    type: debit
+    channel: card
+    date_format: 'dd/MM/yy'
+    regex: 'Rs\.(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) spent on your SBI Credit Card ending (?<account>\d{4}) at (?<counterparty>.+?) on (?<date>\d{2}/\d{2}/\d{2})\.(?!.* on \d{2}/\d{2}/\d{2}\.)'
+
+  - id: emandate-debit
+    type: debit
+    channel: card
+    date_format: 'dd-MM-yy'
+    regex: 'Transaction of Rs\.(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) at (?<counterparty>.+?) \w+ E-mandate \(.+?\) registered by you at merchant has been debited to your SBI Credit Card ending (?<account>\d{4}) on (?<date>\d{2}-\d{2}-\d{2})'
+
+  - id: card-bill-payment
+    type: credit
+    channel: other
+    date_format: 'dd-MM-yy'
+    regex: '\w+ have received payment of Rs\.(?<amount>\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}) via .+? & the \w+ has been credited to your SBI Credit Card\.'

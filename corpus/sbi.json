@@ -1,0 +1,385 @@
+[
+  {
+    "note": "anonymized: UPI debit",
+    "sender": "AD-SBIUPI",
+    "text": "Dear UPI user A/C X1234 debited by 250.0 on date 15Dec26 trf to TEST SHOP Refno 600000000001. If not u? call 1800111109. -SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/upi-debit",
+      "amount": 250,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000001",
+      "counterparty": "TEST SHOP"
+    }
+  },
+  {
+    "note": "anonymized: UPI debit, newer footer",
+    "sender": "JK-SBIUPI-S",
+    "text": "Dear UPI user A/C X5678 debited by 1500.50 on date 03Jan27 trf to RAVI KUMAR Refno 600000000002 If not u? call-1800111109 for other services-18001234-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/upi-debit",
+      "amount": 1500.5,
+      "type": "debit",
+      "channel": "upi",
+      "accountLast4": "5678",
+      "date": "2027-01-03",
+      "refNo": "600000000002",
+      "counterparty": "RAVI KUMAR"
+    }
+  },
+  {
+    "note": "anonymized: UPI credit without payer name",
+    "sender": "AD-SBIUPI",
+    "text": "Dear SBI UPI User, ur A/cX1234 credited by Rs500 on 15Dec26 by  (Ref no 600000000003)",
+    "expected": {
+      "ok": true,
+      "source": "sbi/upi-credit",
+      "amount": 500,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000003"
+    }
+  },
+  {
+    "note": "anonymized: UPI credit with payer name",
+    "sender": "AD-SBIUPI",
+    "text": "Dear SBI UPI User, ur A/cX5678 credited by Rs2000 on 16Dec26 by ASHA RAO (Ref no 600000000004)",
+    "expected": {
+      "ok": true,
+      "source": "sbi/upi-credit",
+      "amount": 2000,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "refNo": "600000000004",
+      "counterparty": "ASHA RAO"
+    }
+  },
+  {
+    "note": "anonymized: UPI credit, transfer wording",
+    "sender": "VM-SBIUPI",
+    "text": "Dear SBI User, your A/c X1234-credited by Rs.12000 on 15Dec26 transfer from RAVI KUMAR Ref No 600000000005 -SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/upi-credit-transfer",
+      "amount": 12000,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000005",
+      "counterparty": "RAVI KUMAR"
+    }
+  },
+  {
+    "note": "anonymized: UPI credit, transfer wording, second sample",
+    "sender": "VM-SBIUPI",
+    "text": "Dear SBI User, your A/c X5678-credited by Rs.75 on 20Dec26 transfer from ASHA RAO Ref No 600000000006 -SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/upi-credit-transfer",
+      "amount": 75,
+      "type": "credit",
+      "channel": "upi",
+      "accountLast4": "5678",
+      "date": "2026-12-20",
+      "refNo": "600000000006",
+      "counterparty": "ASHA RAO"
+    }
+  },
+  {
+    "note": "anonymized: IMPS credit",
+    "sender": "VK-SBIINB",
+    "text": "Dear Customer, Your a/c no. XXXXXXXX1234 is credited by Rs.1000.00 on 15-12-26 by a/c linked to mobile 9XXXXXX123-RAVI KUMAR (IMPS Ref no 600000000007).If not done by you, call 1800111109. -SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/imps-credit",
+      "amount": 1000,
+      "type": "credit",
+      "channel": "imps",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600000000007",
+      "counterparty": "RAVI KUMAR"
+    }
+  },
+  {
+    "note": "anonymized: IMPS credit from a company",
+    "sender": "JD-SBIINB",
+    "text": "Dear Customer, Your a/c no. XXXXXXXX5678 is credited by Rs.10.00 on 18-12-26 by a/c linked to mobile 9XXXXXX456-TEST TRADERS LTD (IMPS Ref no 600000000008).If not done by you, call 1800111109. -SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/imps-credit",
+      "amount": 10,
+      "type": "credit",
+      "channel": "imps",
+      "accountLast4": "5678",
+      "date": "2026-12-18",
+      "refNo": "600000000008",
+      "counterparty": "TEST TRADERS LTD"
+    }
+  },
+  {
+    "note": "anonymized: NEFT credit",
+    "sender": "BP-SBIPSG",
+    "text": "Dear Customer, INR 10,000.00 credited to your A/c No XX1234 on 15/12/2026 through NEFT with UTR TEST600000000009 by TEST COMPANY, INFO: Salary-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/neft-credit",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "neft",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "TEST600000000009",
+      "counterparty": "TEST COMPANY"
+    }
+  },
+  {
+    "note": "anonymized: NEFT credit with long info",
+    "sender": "JK-SBIPSG-S",
+    "text": "Dear Customer, INR 1,000.00 credited to your A/c No XX5678 on 01/01/2027 through NEFT with UTR TEST60000000010 by TEST FUND PAYMENTS LTD, INFO: BATCHID:1234 /FAST///NOT TO ACCOUNT //SALARY//-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/neft-credit",
+      "amount": 1000,
+      "type": "credit",
+      "channel": "neft",
+      "accountLast4": "5678",
+      "date": "2027-01-01",
+      "refNo": "TEST60000000010",
+      "counterparty": "TEST FUND PAYMENTS LTD"
+    }
+  },
+  {
+    "note": "anonymized: debit card purchase",
+    "sender": "CP-ATMSBI",
+    "text": "Dear Customer, transaction number 600001 for Rs.1000.00 by SBI Debit Card X1234 done at 60000001 on 15Dec26 at 10:30:00. Your updated available balance is Rs.10000.00. If not done by you, forward this SMS to 6000000001/ call 1800111109/6000000001 to block card.",
+    "expected": {
+      "ok": true,
+      "source": "sbi/debit-card",
+      "amount": 1000,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "600001",
+      "balance": 10000
+    }
+  },
+  {
+    "note": "anonymized: debit card purchase, second sample",
+    "sender": "AX-ATMSBI",
+    "text": "Dear Customer, transaction number 600002 for Rs.249.50 by SBI Debit Card X5678 done at 60000002 on 02Jan27 at 18:05:00. Your updated available balance is Rs.5000.00. If not done by you, forward this SMS to 6000000001/ call 1800111109/6000000001 to block card.",
+    "expected": {
+      "ok": true,
+      "source": "sbi/debit-card",
+      "amount": 249.5,
+      "type": "debit",
+      "channel": "card",
+      "accountLast4": "5678",
+      "date": "2027-01-02",
+      "refNo": "600002",
+      "balance": 5000
+    }
+  },
+  {
+    "note": "anonymized: ATM withdrawal",
+    "sender": "JK-ATMSBI",
+    "text": "Dear SBI Customer, Rs.2000 withdrawn at SBI ATM S1NB600000001 from A/cX1234 on 15Dec26 Transaction Number 6001. Available Balance Rs.10000.00. If not withdrawn by you, forward this SMS to 6000000001 / call 1800111109 or 60000000001 to block your card. Call 60000001 if cash not received.",
+    "expected": {
+      "ok": true,
+      "source": "sbi/atm-withdrawal",
+      "amount": 2000,
+      "type": "debit",
+      "channel": "atm",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "refNo": "6001",
+      "balance": 10000
+    }
+  },
+  {
+    "note": "anonymized: ATM withdrawal, second sample",
+    "sender": "AX-ATMSBI",
+    "text": "Dear SBI Customer, Rs.500 withdrawn at SBI ATM TEST600000002 from A/cX5678 on 16Dec26 Transaction Number 6002. Available Balance Rs.750.50. If not withdrawn by you, forward this SMS to 6000000001 / call 1800111109 or 60000000001 to block your card. Call 60000001 if cash not received.",
+    "expected": {
+      "ok": true,
+      "source": "sbi/atm-withdrawal",
+      "amount": 500,
+      "type": "debit",
+      "channel": "atm",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "refNo": "6002",
+      "balance": 750.5
+    }
+  },
+  {
+    "note": "anonymized: cash deposit",
+    "sender": "AD-CBSSBI",
+    "text": "Your A/C XXXXX121234 Credited INR 10,000.00 on 15/12/26 -Deposit of Cash at S1AB600000001 TEST. Avl Bal INR 20,000.00-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/cash-deposit",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "balance": 20000
+    }
+  },
+  {
+    "note": "anonymized: cash deposit, second sample",
+    "sender": "AD-CBSSBI",
+    "text": "Your A/C XXXXX125678 Credited INR 500.00 on 17/12/26 -Deposit of Cash at S1AB600000002 TEST. Avl Bal INR 1,500.00-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/cash-deposit",
+      "amount": 500,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-17",
+      "balance": 1500
+    }
+  },
+  {
+    "note": "anonymized: transfer credit",
+    "sender": "JD-CBSSBI-S",
+    "text": "Your A/C XXXXX121234 Credited INR 10,000.00 on 15/12/26 -Deposit by transfer from TEST BANK LTD. Avl Bal INR 12,000.00-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/transfer-credit",
+      "amount": 10000,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "TEST BANK LTD",
+      "balance": 12000
+    }
+  },
+  {
+    "note": "anonymized: transfer credit, payer name containing a full stop",
+    "sender": "AX-CBSSBI",
+    "text": "Your A/C XXXXX125678 Credited INR 100.00 on 16/12/26 -Deposit by transfer from Mr. Ravi Kumar. Avl Bal INR 100.00-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/transfer-credit",
+      "amount": 100,
+      "type": "credit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-16",
+      "counterparty": "Mr. Ravi Kumar",
+      "balance": 100
+    }
+  },
+  {
+    "note": "anonymized: transfer debit",
+    "sender": "AD-CBSSBI",
+    "text": "Dear Customer, Your A/C XXXXX121234 has a debit by transfer of Rs 100.00 on 15/12/26. Avl Bal Rs 10,000.00.-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/transfer-debit",
+      "amount": 100,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "balance": 10000
+    }
+  },
+  {
+    "note": "anonymized: transfer debit, second sample",
+    "sender": "AD-CBSSBI",
+    "text": "Dear Customer, Your A/C XXXXX125678 has a debit by transfer of Rs 1,250.00 on 18/12/26. Avl Bal Rs 2,000.00.-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/transfer-debit",
+      "amount": 1250,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-18",
+      "balance": 2000
+    }
+  },
+  {
+    "note": "anonymized: account charge",
+    "sender": "BV-CBSSBI",
+    "text": "Your AC XXXXX121234 Debited INR 20.00 on 15/12/26 -SMS CHARGE DR. Avl Bal INR 10,000.00.-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/account-debit",
+      "amount": 20,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "1234",
+      "date": "2026-12-15",
+      "counterparty": "SMS CHARGE DR",
+      "balance": 10000
+    }
+  },
+  {
+    "note": "anonymized: account charge, second sample",
+    "sender": "BV-CBSSBI",
+    "text": "Your AC XXXXX125678 Debited INR 150.00 on 19/12/26 -CARD CHARGE DR. Avl Bal INR 900.00.-SBI",
+    "expected": {
+      "ok": true,
+      "source": "sbi/account-debit",
+      "amount": 150,
+      "type": "debit",
+      "channel": "other",
+      "accountLast4": "5678",
+      "date": "2026-12-19",
+      "counterparty": "CARD CHARGE DR",
+      "balance": 900
+    }
+  },
+  {
+    "note": "must NOT parse: declined POS",
+    "sender": "CP-ATMSBI",
+    "text": "Dear SBI customer, your transaction at POS 60000001 has been declined due to insufficient fund in your account.",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: upcoming autopay",
+    "sender": "AD-SBIUPI",
+    "text": "Dear UPI User, UPI AutoPay for TEST APP LTD debit of Rs.10.00 is due on .15/12/26, test.user@ybl. Please maintain sufficient balance in your account. -SBI",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: mini statement",
+    "sender": "VM-SBIPSG",
+    "text": "15/12/2026, 10:30\nAvail Bal in A/c xxx123: Rs. 10000.00 CR\n15/12/2026: 100.00 DR,TO TEST\n15/12/2026: 1000.00 DR,ATM WDL\n -SBI",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  },
+  {
+    "note": "must NOT parse: OTP",
+    "sender": "AX-SBIINB",
+    "text": "123456 is the OTP for your transaction of Rs.500.00. Do not share it with anyone. -SBI",
+    "expected": {
+      "ok": false,
+      "reason": "no_pattern_match"
+    }
+  }
+]
