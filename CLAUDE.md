@@ -56,7 +56,7 @@ docs/              SCHEMA.md, TEMPLATES.md
 - [ ] 6. Template linter: `npm run lint:templates` validates YAML schema, named groups, and that each pattern has corpus coverage.
 - [ ] 7. Web playground (`playground/`, static page, bundles engine, runs fully in browser).
 - [ ] 8. Docs: contributor guide "add your bank in 10 minutes", GitHub issue template for "bank not supported".
-- [ ] 9. Publish to npm; add GitHub Actions CI.
+- [ ] 9. Publish to npm. (GitHub Actions CI: done, `.github/workflows/ci.yml`.)
 
 ## Conventions
 

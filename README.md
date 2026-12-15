@@ -1,5 +1,7 @@
 # smsledger
 
+[![CI](https://github.com/safwanpp/smsledger/actions/workflows/ci.yml/badge.svg)](https://github.com/safwanpp/smsledger/actions/workflows/ci.yml)
+
 Turn Indian bank, UPI and card SMS into clean, structured transactions. **Offline. No cloud. No tracking.**
 
 ```ts
