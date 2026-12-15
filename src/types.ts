@@ -16,7 +16,7 @@ export interface ParsedTransaction {
   type: TxnType;
   channel: Channel;
   bank: string;
-  /** Last 4 digits of the account or card, if present in the SMS */
+  /** Last 4 digits of the account or card, if present; fewer if the SMS shows fewer */
   accountLast4?: string;
   /** Raw counterparty string as it appeared in the SMS */
   counterparty?: string;

@@ -16,7 +16,7 @@
 | `type` | `"debit"` \| `"credit"` | Money out / money in. |
 | `channel` | `upi` \| `card` \| `neft` \| `imps` \| `rtgs` \| `atm` \| `cheque` \| `other` | |
 | `bank` | string | Display name, e.g. "HDFC Bank". |
-| `accountLast4` | string? | Last 4 digits of account or card. |
+| `accountLast4` | string? | Last 4 digits of account or card. Shorter if the SMS shows fewer (ICICI shows 3). |
 | `counterparty` | string? | Raw string from the SMS (merchant, VPA, person). |
 | `merchant` | string? | Cleaned name derived from `counterparty`. |
 | `date` | string? | ISO `YYYY-MM-DD`. Omitted if the SMS has no parseable date. |
@@ -30,3 +30,12 @@
 - OTPs, promos, balance enquiries and mandate reminders must return `ok: false`.
 - Unknown fields are omitted, never `null` or empty strings.
 - Future (planned): `category`, `time`, `isRefund`, `cardNetwork`.
+
+## Avoiding double counting
+
+Some real events produce two SMS, and both are returned. When adding up spending or income, use `source` to leave one out:
+
+- `*/card-bill-payment` and `*/card-bill-payment-dashed`: money received **by the credit card**. The paying bank account usually reports a matching debit. This is not income.
+- `icici/card-dues-debit`: card dues taken from a bank account. The card spends were already reported.
+- `icici/debit-card-mandate`: a standing instruction on a debit card. ICICI appears to also send an account debit SMS for it.
+- `federal/mandate-executed`: a UPI mandate (autopay) that ran. A separate UPI debit SMS may exist for it; compare `refNo`.

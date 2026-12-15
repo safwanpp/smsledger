@@ -50,7 +50,7 @@ docs/              SCHEMA.md, TEMPLATES.md
 
 - [x] 1. Run `npm install && npm test`; confirm the scaffold passes.
 - [x] 2. Build `src/cli.ts`: `parse <text>`, `parse-file <file>` (one SMS per blank-line-separated block), JSON output.
-- [ ] 3. Add templates for SBI, ICICI, Axis, Kotak (debit, credit, UPI, card). Ask the maintainer for anonymized real samples, since the HDFC samples here are illustrative and must be verified against real formats.
+- [ ] 3. Add templates for SBI, ICICI, Axis, Kotak (debit, credit, UPI, card). Done: SBI, SBI Card, ICICI, Federal. Open: Axis, Kotak, HDFC verification. Ask the maintainer for anonymized real samples, since the HDFC samples here are illustrative and must be verified against real formats.
 - [ ] 4. Expand `merchant.ts`: strip VPA handles, map known merchants (Swiggy, Zomato, Amazon, etc.) via `templates/merchants.yaml`, add `category`.
 - [ ] 5. Add `unparsed` handling + a `--debug` flag showing which patterns were tried.
 - [ ] 6. Template linter: `npm run lint:templates` validates YAML schema, named groups, and that each pattern has corpus coverage.

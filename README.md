@@ -41,7 +41,16 @@ Every expense tracker in India re-invents SMS parsing, privately and badly. This
 
 ## Status
 
-Early, and not on npm yet; clone the repo to try it. Supported banks: HDFC (illustrative templates, being verified). See `docs/TEMPLATES.md` to add yours.
+Early, and not on npm yet; clone the repo to try it. Supported banks:
+
+- **State Bank of India** (accounts, debit cards) and **SBI Card**
+- **ICICI Bank**
+- **Federal Bank**
+- **HDFC Bank**: illustrative only, not yet checked against real messages
+
+Covers UPI, debit card, credit card, ATM, NEFT, IMPS, refunds and credit card bill payments. Declined and upcoming payments are never reported as transactions.
+
+A card bill payment and the bank debit that paid it are two SMS, so both are returned. See [avoiding double counting](docs/SCHEMA.md#avoiding-double-counting). See `docs/TEMPLATES.md` to add yours.
 
 ## Add your bank
 
