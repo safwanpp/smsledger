@@ -1,0 +1,68 @@
+name: Bank or message not supported
+description: Ask for a new bank, or report a transaction SMS that is not parsed correctly
+title: "[Bank] "
+labels: ["bank-support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Do not paste a real SMS.**
+
+        First replace names, UPI IDs, account and card digits, reference numbers, amounts and links with fake ones. Keep the wording, punctuation, spacing and date format exactly as they are.
+
+        Want to add it yourself? See [Add your bank in 10 minutes](https://github.com/safwanpp/smsledger/blob/master/docs/ADD-YOUR-BANK.md).
+  - type: input
+    id: bank
+    attributes:
+      label: Bank or card issuer
+      placeholder: Axis Bank
+    validations:
+      required: true
+  - type: input
+    id: sender
+    attributes:
+      label: Sender ID
+      description: As shown on your phone
+      placeholder: AX-AXISBK-S
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of message
+      multiple: true
+      options:
+        - UPI
+        - Credit card
+        - Debit card
+        - ATM
+        - NEFT, IMPS or RTGS
+        - Refund or reversal
+        - Declined or failed
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: samples
+    attributes:
+      label: Anonymized messages
+      description: Two of each kind if you can, with a blank line between messages
+      placeholder: |
+        Rs.250.00 paid from Demo Bank A/c XX1234 to TEST SHOP on 15-12-26. UPI Ref 600000000001.
+
+        Rs.100.00 paid from Demo Bank A/c XX5678 to RAVI KUMAR on 16-12-26. UPI Ref 600000000002.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Only if the bank is already supported. What did you get, and what did you expect?
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I replaced all names, UPI IDs, account and card digits, reference numbers, amounts and links with fake ones
+          required: true

@@ -1,5 +1,7 @@
 # Writing a bank template
 
+New here? Start with [Add your bank in 10 minutes](ADD-YOUR-BANK.md). This page is the full reference.
+
 A template is one YAML file in `templates/`. No code changes needed.
 
 ```yaml

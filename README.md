@@ -57,7 +57,7 @@ Early, and not on npm yet; clone the repo to try it. Supported banks:
 
 Covers UPI, debit card, credit card, ATM, NEFT, IMPS, refunds and credit card bill payments. Declined and upcoming payments are never reported as transactions.
 
-A card bill payment and the bank debit that paid it are two SMS, so both are returned. See [avoiding double counting](docs/SCHEMA.md#avoiding-double-counting). See `docs/TEMPLATES.md` to add yours.
+A card bill payment and the bank debit that paid it are two SMS, so both are returned. See [avoiding double counting](docs/SCHEMA.md#avoiding-double-counting).
 
 ## Add a merchant
 
@@ -65,9 +65,7 @@ Add one line to [templates/merchants.yaml](templates/merchants.yaml). No code ch
 
 ## Add your bank
 
-1. Write `templates/<bank>.yaml` (see [docs/TEMPLATES.md](docs/TEMPLATES.md)).
-2. Add anonymized samples to `corpus/<bank>.json`.
-3. `npm test`, then open a PR.
+Follow [Add your bank in 10 minutes](docs/ADD-YOUR-BANK.md): one YAML file, one JSON file, no TypeScript. Or [request a bank](https://github.com/safwanpp/smsledger/issues/new?template=bank-not-supported.yml) and share anonymized samples.
 
 **Never submit real SMS.** Anonymize names, account digits, ref numbers and amounts.
 
