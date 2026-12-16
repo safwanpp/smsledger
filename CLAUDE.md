@@ -37,7 +37,8 @@ npm run cli -- parse "<sms text>" --sender AX-HDFCBK
 
 ```
 src/types.ts       public types
-src/engine.ts      loads templates, matches, extracts, normalizes
+src/parser.ts      matches, extracts, normalizes (no file access, runs in the browser)
+src/engine.ts      loads templates and merchants from disk
 src/merchant.ts    counterparty -> merchant name + category
 src/index.ts       public API
 src/cli.ts         CLI (parse, parse-file, --unparsed, --debug)
@@ -45,6 +46,7 @@ templates/*.yaml   one file per bank, plus merchants.yaml
 corpus/*.json      anonymized samples + expected output
 tests/             vitest
 tools/             template linter (not published)
+playground/        web page, built by `npm run playground` (not published)
 docs/              SCHEMA.md, TEMPLATES.md, ADD-YOUR-BANK.md
 ```
 
@@ -56,7 +58,7 @@ docs/              SCHEMA.md, TEMPLATES.md, ADD-YOUR-BANK.md
 - [x] 4. Expand `merchant.ts`: strip VPA handles, map known merchants (Swiggy, Zomato, Amazon, etc.) via `templates/merchants.yaml`, add `category`.
 - [x] 5. Add `unparsed` handling + a `--debug` flag showing which patterns were tried.
 - [x] 6. Template linter: `npm run lint:templates` validates YAML schema, named groups, and that each pattern has corpus coverage.
-- [ ] 7. Web playground (`playground/`, static page, bundles engine, runs fully in browser).
+- [x] 7. Web playground (`playground/`, static page, bundles engine, runs fully in browser).
 - [x] 8. Docs: contributor guide "add your bank in 10 minutes", GitHub issue template for "bank not supported".
 - [x] 9. Publish to npm (`smsledger`, 0.1.0 released 2026-12-16); GitHub Actions CI in `.github/workflows/ci.yml`.
 

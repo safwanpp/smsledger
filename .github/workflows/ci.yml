@@ -33,5 +33,27 @@ jobs:
       - run: npm run lint:templates
       - run: npm test
       - run: npm run build
+      - run: npm run playground
+      - name: Keep the playground page for publishing
+        if: github.event_name == 'push' && matrix.node == 24
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: playground/dist
       - name: Smoke test the built CLI
         run: node dist/cli.js parse "Rs.320.00 spent on HDFC Bank Card XX4321 at ZOMATO on 11-12-2026" --sender AX-HDFCBK
+
+  publish-playground:
+    name: Publish playground
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

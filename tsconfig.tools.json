@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "noEmit": true, "rootDir": "." },
-  "include": ["src", "tools"]
+  "compilerOptions": { "noEmit": true, "rootDir": ".", "lib": ["ES2022", "DOM", "DOM.Iterable"] },
+  "include": ["src", "tools", "playground"]
 }

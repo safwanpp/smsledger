@@ -28,6 +28,14 @@ parseSms(
 
 The sender ID is optional but recommended. Messages that are not completed transactions return `{ ok: false, reason }`.
 
+## Playground
+
+Try it at **https://safwanpp.github.io/smsledger/**. Paste a message and see the result in your browser. The page is one file that cannot make network requests. To build it yourself:
+
+```sh
+npm run playground   # then open playground/dist/index.html
+```
+
 ## CLI
 
 ```sh
