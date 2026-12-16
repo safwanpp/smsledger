@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Parser, loadTemplates } from '../src/index.js';
-import { normalize } from '../src/engine.js';
+import { normalize } from '../src/parser.js';
 
 // A payee chooses their own name. For every corpus sample, put a fake copy of the text that
 // follows the name (with different numbers) inside the name, and check that no other field changes.
