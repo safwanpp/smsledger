@@ -58,7 +58,7 @@ docs/              SCHEMA.md, TEMPLATES.md, ADD-YOUR-BANK.md
 - [x] 6. Template linter: `npm run lint:templates` validates YAML schema, named groups, and that each pattern has corpus coverage.
 - [ ] 7. Web playground (`playground/`, static page, bundles engine, runs fully in browser).
 - [x] 8. Docs: contributor guide "add your bank in 10 minutes", GitHub issue template for "bank not supported".
-- [ ] 9. Publish to npm. (GitHub Actions CI: done, `.github/workflows/ci.yml`.)
+- [x] 9. Publish to npm (`smsledger`, 0.1.0 released 2026-12-16); GitHub Actions CI in `.github/workflows/ci.yml`.
 
 ## Conventions
 
