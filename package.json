@@ -6,10 +6,11 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": { "smsledger": "dist/cli.js" },
-  "files": ["dist", "templates"],
+  "files": ["dist", "templates", "!templates/hdfc.yaml"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
+    "prepublishOnly": "npm run lint:templates && npm test && rm -rf dist && npm run build",
     "lint:templates": "tsc -p tsconfig.tools.json && tsx tools/lint-templates.ts",
     "cli": "tsx src/cli.ts"
   },
