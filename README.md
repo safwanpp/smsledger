@@ -62,7 +62,9 @@ Every expense tracker in India re-invents SMS parsing, privately and badly. This
 
 ## Status
 
-Early: the output format may still change before 1.0. Supported banks:
+**Complete, not actively developed.** The supported banks work as documented. I'm not adding new banks or features, but forks are welcome under the MIT license.
+
+Supported banks:
 
 - **State Bank of India** (accounts, debit cards) and **SBI Card**
 - **ICICI Bank**
@@ -79,7 +81,7 @@ Add one line to [templates/merchants.yaml](https://github.com/safwanpp/smsledger
 
 ## Add your bank
 
-Follow [Add your bank in 10 minutes](https://github.com/safwanpp/smsledger/blob/master/docs/ADD-YOUR-BANK.md): one YAML file, one JSON file, no TypeScript. Or [request a bank](https://github.com/safwanpp/smsledger/issues/new?template=bank-not-supported.yml) and share anonymized samples.
+In your fork, follow [Add your bank in 10 minutes](https://github.com/safwanpp/smsledger/blob/master/docs/ADD-YOUR-BANK.md): one YAML file, one JSON file, no TypeScript.
 
 **Never submit real SMS.** Anonymize names, account digits, ref numbers and amounts.
 
